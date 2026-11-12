@@ -1,0 +1,43 @@
+# Publishes the site to Cloudflare Pages (project "sizerightbd") on every push to main.
+# It can also be run by hand from the repository's Actions tab.
+#
+# Needs, in the repository's Settings > Secrets and variables > Actions:
+#   secret   CLOUDFLARE_API_TOKEN   a Cloudflare API token with Account > Cloudflare Pages > Edit
+#   variable CLOUDFLARE_ACCOUNT_ID  the Cloudflare account ID (not secret)
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push waits for the running one instead of racing it.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build
+        run: node build.mjs
+
+      - name: Publish
+        run: >
+          npx --yes wrangler@4.154.0 pages deploy dist
+          --project-name sizerightbd
+          --branch main
+          --commit-hash "$GITHUB_SHA"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

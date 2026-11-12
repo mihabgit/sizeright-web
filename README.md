@@ -95,7 +95,14 @@ visitor to check their connection and try again (`ENCODER_LOAD_TIMEOUT_MS`, `MAT
 ## Publishing
 
 The site is live on Cloudflare Pages at https://sizerightbd.pages.dev (project `sizerightbd`,
-classic Pages, production branch `main`). To publish a new version:
+classic Pages, production branch `main`).
+
+Every push to `main` on GitHub (`mihabgit/sizeright-web`, private) publishes the site
+automatically through `.github/workflows/deploy.yml`. It uses the repository secret
+`CLOUDFLARE_API_TOKEN` (a Cloudflare API token with Account > Cloudflare Pages > Edit) and the
+repository variable `CLOUDFLARE_ACCOUNT_ID`. You can also run it by hand from the Actions tab.
+
+To publish from this Mac instead, without pushing:
 
 ```bash
 node build.mjs
