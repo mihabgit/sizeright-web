@@ -182,6 +182,7 @@ const sizeCards = {
 <li><a href="{base}/bcs-photo-signature/"><strong>বিসিএস আবেদন</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/primary-teacher-photo-signature/"><strong>প্রাথমিক সহকারী শিক্ষক</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/ntrca-photo-signature/"><strong>এনটিআরসিএ শিক্ষক নিয়োগ</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
+<li><a href="{base}/police-photo-signature/"><strong>বাংলাদেশ পুলিশ নিয়োগ</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
 </ul>`,
   en: `<ul class="cards">
@@ -191,6 +192,7 @@ const sizeCards = {
 <li><a href="{base}/bcs-photo-signature/"><strong>BCS application</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/primary-teacher-photo-signature/"><strong>Primary assistant teacher</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/ntrca-photo-signature/"><strong>NTRCA teacher recruitment</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
+<li><a href="{base}/police-photo-signature/"><strong>Bangladesh Police recruitment</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
 </ul>`,
 };
@@ -515,7 +517,55 @@ export const pages = [
       ],
       faq: faq.en,
     },
+  },  {
+    slug: 'police-photo-signature',
+    presets: ['photo', 'signature', 'compress', 'custom'],
+    bn: {
+      title: 'বাংলাদেশ পুলিশ নিয়োগ আবেদনের ছবি 300×300 ও স্বাক্ষর 300×80 পিক্সেল | SizeRight',
+      description:
+        'বাংলাদেশ পুলিশের অনলাইন নিয়োগ আবেদনের (police.teletalk.com.bd) জন্য 300×300 পিক্সেলের রঙিন ছবি ও 300×80 পিক্সেলের স্বাক্ষর বিনামূল্যে তৈরি করুন।',
+      h1: 'বাংলাদেশ পুলিশ নিয়োগ আবেদনের ছবি ও স্বাক্ষর',
+      lead: 'বাংলাদেশ পুলিশের অনলাইন নিয়োগ আবেদনে 300 × 300 পিক্সেলের রঙিন ছবি ও 300 × 80 পিক্সেলের স্বাক্ষর আপলোড করতে হয়। দুটিই এখানে তৈরি করুন।',
+      sections: [
+        {
+          h2: 'বিজ্ঞপ্তিতে যে মাপ চাওয়া হয়েছে',
+          html: `${sizeTable.bn}
+<ul>
+<li>অক্টোবর ২০২৬-এর নিয়োগ বিজ্ঞপ্তির “অনলাইনে আবেদন করার নিয়মাবলি” অংশে বলা আছে: স্বাক্ষর দৈর্ঘ্য 300 × প্রস্থ 80 Pixel এবং রঙিন ছবি দৈর্ঘ্য 300 × প্রস্থ 300 Pixel।</li>
+<li>আবেদন করা হয় police.teletalk.com.bd-এ।</li>
+<li>বিজ্ঞপ্তিতে ফাইলের সর্বোচ্চ আকার (KB) বলা নেই। এই টুল ফাইলগুলো টেলিটকের সাধারণ সীমা, অর্থাৎ ছবি 100 KB ও স্বাক্ষর 60 KB-এর নিচে রাখে।</li>
+</ul>
+<p class="note">প্রতিটি নিয়োগ বিজ্ঞপ্তির নিয়ম আলাদা হতে পারে। আবেদনের আগে <a href="https://www.police.gov.bd" rel="noopener">police.gov.bd</a>-এ বর্তমান বিজ্ঞপ্তি মিলিয়ে নিন। অন্য মাপ চাওয়া হলে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+        },
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+        { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Bangladesh Police Recruitment Application Photo 300×300 and Signature 300×80 px | SizeRight',
+      description:
+        'Make the 300×300 px colour photo and 300×80 px signature for the Bangladesh Police online recruitment application (police.teletalk.com.bd). Free, nothing is uploaded.',
+      h1: 'Photo and signature for Bangladesh Police recruitment applications',
+      lead: 'Bangladesh Police online recruitment applications need a 300 × 300 pixel colour photo and a 300 × 80 pixel signature. Make both here.',
+      sections: [
+        {
+          h2: 'The sizes in the circular',
+          html: `${sizeTable.en}
+<ul>
+<li>The “rules for applying online” section of the October 2026 recruitment circular asks for a signature of 300 × 80 pixels (length × width) and a colour photo of 300 × 300 pixels.</li>
+<li>Applications go through police.teletalk.com.bd.</li>
+<li>The circular doesn’t state a maximum file size (KB). This tool keeps the files under Teletalk’s usual limits: 100 KB for the photo and 60 KB for the signature.</li>
+</ul>
+<p class="note">Rules can change between recruitment circulars. Check the current circular on <a href="https://www.police.gov.bd" rel="noopener">police.gov.bd</a> before applying. If it asks for a different size, use “Custom size” above.</p>`,
+        },
+        { h2: 'For a good photo', html: photoTips.en },
+        { h2: 'For a clean signature', html: signatureTips.en },
+      ],
+      faq: faq.en,
+    },
   },
+
 
 
   {
