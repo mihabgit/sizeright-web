@@ -662,7 +662,7 @@ export const pages = [
     bn: {
       title: 'গুচ্ছ বিশ্ববিদ্যালয় ভর্তি আবেদনের ছবি 300×300, সাদা ব্যাকগ্রাউন্ড, 100 KB | SizeRight',
       description:
-        'গুচ্ছভুক্ত (জিএসটি) ১৯ বিশ্ববিদ্যালয়, যেমন বরিশাল, বেগম রোকেয়া, ইসলামী, নজরুল ও নোবিপ্রবিতে ভর্তির আবেদনের জন্য সাদা ব্যাকগ্রাউন্ডের 300×300 পিক্সেল, 100 KB-এর মধ্যে JPG ছবি তৈরি করুন।',
+        'গুচ্ছভুক্ত (জিএসটি) ২০ বিশ্ববিদ্যালয়, যেমন বরিশাল, বেগম রোকেয়া, ইসলামী, নজরুল ও নোবিপ্রবিতে ভর্তির আবেদনের জন্য সাদা ব্যাকগ্রাউন্ডের 300×300 পিক্সেল, 100 KB-এর মধ্যে JPG ছবি তৈরি করুন।',
       h1: 'গুচ্ছ বিশ্ববিদ্যালয় ভর্তি আবেদনের ছবি',
       lead: 'গুচ্ছভুক্ত (জিএসটি) বিশ্ববিদ্যালয়ে ভর্তির আবেদনে সাদা ব্যাকগ্রাউন্ডের 300 × 300 পিক্সেলের রঙিন JPG ছবি লাগে, আকার 100 KB-এর বেশি নয়। “সাদা ব্যাকগ্রাউন্ড” চালু করে এখানেই তৈরি করুন।',
       sections: [
@@ -681,7 +681,7 @@ export const pages = [
 <p class="note">এই নিয়ম ২০২৫-২৬ শিক্ষাবর্ষের গুচ্ছ ভর্তি বিজ্ঞপ্তি নিয়ে প্রথম আলোর প্রতিবেদন থেকে নেওয়া। প্রতি বছর নিয়ম বদলাতে পারে, তাই আবেদনের আগে gstadmission.ac.bd-এ বর্তমান বিজ্ঞপ্তি মিলিয়ে নিন। ঢাকা বিশ্ববিদ্যালয়সহ গুচ্ছের বাইরের বিশ্ববিদ্যালয়ের নিয়ম আলাদা; সেখানে নিজের বিজ্ঞপ্তি অনুযায়ী “নিজের মাপ” ব্যবহার করুন।</p>`,
         },
         {
-          h2: 'গুচ্ছভুক্ত ১৯ বিশ্ববিদ্যালয় (২০২৫-২৬)',
+          h2: 'গুচ্ছভুক্ত ২০ বিশ্ববিদ্যালয় (২০২৬-২৭)',
           html: `<p>এই পাতার নিয়ম গুচ্ছের সব বিশ্ববিদ্যালয়ের আবেদনে প্রযোজ্য:</p>
 <ol>
 <li>ইসলামী বিশ্ববিদ্যালয়, কুষ্টিয়া (A, B ও C ইউনিট)</li>
@@ -703,8 +703,9 @@ export const pages = [
 <li>কিশোরগঞ্জ বিশ্ববিদ্যালয়</li>
 <li>সুনামগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়</li>
 <li>পিরোজপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়</li>
+<li>নওগাঁ বিশ্ববিদ্যালয়</li>
 </ol>
-<p class="note">তালিকাটি ২০২৫-২৬ শিক্ষাবর্ষের গুচ্ছ ভর্তি নিয়ে ইত্তেফাকের প্রতিবেদন থেকে নেওয়া। জগন্নাথ বিশ্ববিদ্যালয় ও কুমিল্লা বিশ্ববিদ্যালয় এখন গুচ্ছের বাইরে নিজস্ব ভর্তি পরীক্ষা নেয়, ইসলামী বিশ্ববিদ্যালয়ের D ইউনিটও আলাদা; এগুলোর নিয়ম ভিন্ন হতে পারে। প্রতি বছর তালিকা বদলাতে পারে।</p>`,
+<p class="note">তালিকাটি ২০২৬-২৭ শিক্ষাবর্ষের গুচ্ছ ভর্তি পরীক্ষার তারিখ নিয়ে ইত্তেফাকের প্রতিবেদন (১৮ সেপ্টেম্বর ২০২৬) থেকে নেওয়া; আগের বছরের ১৯টির সঙ্গে নতুন যুক্ত হয়েছে নওগাঁ বিশ্ববিদ্যালয়। পরীক্ষা: B ইউনিট ১৯ মার্চ, C ও D ইউনিট ২০ মার্চ, A ইউনিট ২৭ মার্চ ২০২৭। আরও ২-৩টি বিশ্ববিদ্যালয় যুক্ত হতে পারে। জগন্নাথ বিশ্ববিদ্যালয় ও কুমিল্লা বিশ্ববিদ্যালয় গুচ্ছের বাইরে নিজস্ব ভর্তি পরীক্ষা নেয়, আর ২০২৫-২৬-এ ইসলামী বিশ্ববিদ্যালয়ের D ইউনিটও আলাদা ছিল; এগুলোর নিয়ম ভিন্ন হতে পারে।</p>`,
         },
         { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
       ],
@@ -713,7 +714,7 @@ export const pages = [
     en: {
       title: 'GST University Admission Photo 300×300, White Background, 100 KB | SizeRight',
       description:
-        'Make the 300×300 px white-background JPG photo, up to 100 KB, for the 19 GST cluster universities, including Barishal, Begum Rokeya, Islamic, Nazrul and Noakhali. Free.',
+        'Make the 300×300 px white-background JPG photo, up to 100 KB, for the 20 GST cluster universities, including Barishal, Begum Rokeya, Islamic, Nazrul and Noakhali. Free.',
       h1: 'Photo for GST university admission applications',
       lead: 'Admission applications to the GST cluster universities need a colour JPG photo of 300 × 300 pixels with a white background, no larger than 100 KB. Turn on “White background” and make it here.',
       sections: [
@@ -732,7 +733,7 @@ export const pages = [
 <p class="note">These rules come from Prothom Alo’s report of the 2025–26 GST admission notice. They can change each year, so check the current notice on gstadmission.ac.bd before applying. Universities outside GST, such as Dhaka University, have their own rules; use “Custom size” to match their notice.</p>`,
         },
         {
-          h2: 'The 19 GST universities (2025–26)',
+          h2: 'The 20 GST universities (2026–27)',
           html: `<p>The rules on this page apply to applications for every university in the cluster:</p>
 <ol>
 <li>Islamic University, Kushtia (A, B and C units)</li>
@@ -754,8 +755,9 @@ export const pages = [
 <li>Kishoreganj University</li>
 <li>Sunamganj Science and Technology University</li>
 <li>Pirojpur Science and Technology University</li>
+<li>Naogaon University</li>
 </ol>
-<p class="note">This list comes from Ittefaq’s report on the 2025–26 GST admission. Jagannath University and Comilla University now hold their own admission tests outside the cluster, and Islamic University’s D unit is separate too; their rules may differ. The list can change each year.</p>`,
+<p class="note">This list comes from Ittefaq’s report (18 September 2026) on the 2026–27 GST test dates; Naogaon University joins the previous year’s 19. Tests: B unit 19 March, C and D units 20 March, A unit 27 March 2027. Two or three more universities may join. Jagannath University and Comilla University hold their own admission tests outside the cluster, and in 2025–26 Islamic University’s D unit was separate too; their rules may differ.</p>`,
         },
         { h2: 'For a good photo', html: photoTips.en },
       ],
