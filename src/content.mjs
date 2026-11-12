@@ -184,6 +184,7 @@ const sizeCards = {
 <li><a href="{base}/ntrca-photo-signature/"><strong>এনটিআরসিএ শিক্ষক নিয়োগ</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/police-photo-signature/"><strong>বাংলাদেশ পুলিশ নিয়োগ</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/army-officer-cadet-photo/"><strong>সেনাবাহিনী অফিসার ক্যাডেট</strong><span>ছবি 300 × 300 · সর্বোচ্চ 100 KB</span></a></li>
+<li><a href="{base}/gst-admission-photo/"><strong>গুচ্ছ বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 300 × 300 · সাদা ব্যাকগ্রাউন্ড · 100 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
 </ul>`,
   en: `<ul class="cards">
@@ -195,6 +196,7 @@ const sizeCards = {
 <li><a href="{base}/ntrca-photo-signature/"><strong>NTRCA teacher recruitment</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/police-photo-signature/"><strong>Bangladesh Police recruitment</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/army-officer-cadet-photo/"><strong>Army officer cadet</strong><span>Photo 300 × 300 · max 100 KB</span></a></li>
+<li><a href="{base}/gst-admission-photo/"><strong>GST university admission</strong><span>Photo 300 × 300 · white background · 100 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
 </ul>`,
 };
@@ -615,7 +617,61 @@ export const pages = [
       ],
       faq: faq.en,
     },
+  },  {
+    slug: 'gst-admission-photo',
+    presets: ['photo', 'compress', 'custom'],
+    bn: {
+      title: 'গুচ্ছ বিশ্ববিদ্যালয় ভর্তি আবেদনের ছবি 300×300, সাদা ব্যাকগ্রাউন্ড, 100 KB | SizeRight',
+      description:
+        'গুচ্ছভুক্ত (জিএসটি) বিশ্ববিদ্যালয়ে ভর্তির আবেদনের জন্য সাদা ব্যাকগ্রাউন্ডের 300×300 পিক্সেল, 100 KB-এর মধ্যে JPG ছবি বিনামূল্যে তৈরি করুন।',
+      h1: 'গুচ্ছ বিশ্ববিদ্যালয় ভর্তি আবেদনের ছবি',
+      lead: 'গুচ্ছভুক্ত (জিএসটি) বিশ্ববিদ্যালয়ে ভর্তির আবেদনে সাদা ব্যাকগ্রাউন্ডের 300 × 300 পিক্সেলের রঙিন JPG ছবি লাগে, আকার 100 KB-এর বেশি নয়। “সাদা ব্যাকগ্রাউন্ড” চালু করে এখানেই তৈরি করুন।',
+      sections: [
+        {
+          h2: 'ছবির নিয়ম',
+          html: `<table class="size-table">
+<thead><tr><th>ফাইল</th><th>মাপ</th><th>সর্বোচ্চ আকার</th></tr></thead>
+<tbody><tr><td>রঙিন ছবি (JPG)</td><td>300 × 300 px</td><td>100 KB</td></tr></tbody></table>
+<ul>
+<li>সাদা ব্যাকগ্রাউন্ডের, সদ্য তোলা, স্পষ্ট রঙিন ছবি। পেছনের রং সাদা না হলে ওপরে “সাদা ব্যাকগ্রাউন্ড” চালু করুন।</li>
+<li>স্কুল বা কলেজের ইউনিফর্ম পরা ছবি চলবে না।</li>
+<li>দুই কান খোলা থাকতে হবে, আর ছবির উচ্চতার প্রায় দুই-তৃতীয়াংশ জুড়ে মুখমণ্ডল থাকবে। জুম করে মুখ সেভাবে বসান।</li>
+<li>সফটওয়্যার দিয়ে কোনো ইফেক্ট দেওয়া ছবি চলবে না। ছবিটি পরে বায়োমেট্রিক যাচাইয়ে ব্যবহার হয়, অমিল পেলে আবেদন বাতিল হতে পারে।</li>
+<li>এই আবেদনে স্বাক্ষর আপলোডের কথা বলা হয়নি।</li>
+</ul>
+<p class="note">এই নিয়ম ২০২৫-২৬ শিক্ষাবর্ষের গুচ্ছ ভর্তি বিজ্ঞপ্তি নিয়ে প্রথম আলোর প্রতিবেদন থেকে নেওয়া। প্রতি বছর নিয়ম বদলাতে পারে, তাই আবেদনের আগে gstadmission.ac.bd-এ বর্তমান বিজ্ঞপ্তি মিলিয়ে নিন। ঢাকা বিশ্ববিদ্যালয়সহ গুচ্ছের বাইরের বিশ্ববিদ্যালয়ের নিয়ম আলাদা; সেখানে নিজের বিজ্ঞপ্তি অনুযায়ী “নিজের মাপ” ব্যবহার করুন।</p>`,
+        },
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'GST University Admission Photo 300×300, White Background, 100 KB | SizeRight',
+      description:
+        'Make the 300×300 px colour JPG photo with a white background, up to 100 KB, for GST (cluster) university admission applications in Bangladesh. Free.',
+      h1: 'Photo for GST university admission applications',
+      lead: 'Admission applications to the GST cluster universities need a colour JPG photo of 300 × 300 pixels with a white background, no larger than 100 KB. Turn on “White background” and make it here.',
+      sections: [
+        {
+          h2: 'Photo rules',
+          html: `<table class="size-table">
+<thead><tr><th>File</th><th>Size</th><th>Max file size</th></tr></thead>
+<tbody><tr><td>Colour photo (JPG)</td><td>300 × 300 px</td><td>100 KB</td></tr></tbody></table>
+<ul>
+<li>A recent, clear colour photo with a white background. If your background isn’t white, turn on “White background” above.</li>
+<li>Photos in a school or college uniform are not accepted.</li>
+<li>Both ears must be visible, and the face should fill about two-thirds of the photo’s height. Use zoom to place the face that way.</li>
+<li>Photos with any software effects are not accepted. The photo is later used for biometric verification, and a mismatch can cancel the application.</li>
+<li>No signature upload is mentioned for this application.</li>
+</ul>
+<p class="note">These rules come from Prothom Alo’s report of the 2025–26 GST admission notice. They can change each year, so check the current notice on gstadmission.ac.bd before applying. Universities outside GST, such as Dhaka University, have their own rules; use “Custom size” to match their notice.</p>`,
+        },
+        { h2: 'For a good photo', html: photoTips.en },
+      ],
+      faq: faq.en,
+    },
   },
+
 
 
 
