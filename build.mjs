@@ -135,6 +135,10 @@ ${tabs}
 <div class="chips">${['jpg', 'png', 'webp'].map((f) => `<button type="button" class="btn small" data-format="${f}">${f.toUpperCase()}</button>`).join('')}</div>
 <p class="custom-hint" data-png-hint hidden>${escapeHtml(t.pngHint)}</p>
 </div>
+<div class="formats" data-shapes hidden>
+<span class="formats-label">${escapeHtml(t.shapeLabel)}</span>
+<div class="chips">${Object.entries(t.shapes).map(([id, label]) => `<button type="button" class="btn small" data-shape="${id}">${escapeHtml(label)}</button>`).join('')}</div>
+</div>
 <div class="custom" data-custom hidden>
 <label>${escapeHtml(t.customW)}<input type="number" inputmode="numeric" min="1" max="6000" data-custom-w placeholder="300"></label>
 <label>${escapeHtml(t.customH)}<input type="number" inputmode="numeric" min="1" max="6000" data-custom-h placeholder="300"></label>

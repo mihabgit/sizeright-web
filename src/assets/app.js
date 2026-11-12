@@ -54,6 +54,8 @@
     chips: [...root.querySelectorAll('[data-kb]')],
     formats: $('[data-formats]'),
     formatButtons: [...root.querySelectorAll('[data-format]')],
+    shapes: $('[data-shapes]'),
+    shapeButtons: [...root.querySelectorAll('[data-shape]')],
     pngHint: $('[data-png-hint]'),
     pick: $('[data-pick]'),
     file: $('[data-file]'),
@@ -85,6 +87,17 @@
   let whitened = null; // canvas with the person on a white background
   let whitenRun = 0;
   let currentFormat = 'jpg'; // JPG, PNG or WEBP, for Compress to KB and Custom size
+  // Crop shape for Compress to KB and Custom size when no exact pixel size is given.
+  // Width ÷ height; 'original' keeps the photo's own shape.
+  const SHAPES = { original: null, square: 1, portrait: 3 / 4, passport: 35 / 45, landscape: 4 / 3 };
+  let currentShape = 'original';
+
+  /** The chosen shape as width ÷ height, or the photo's own shape. */
+  function shapeAspect() {
+    const chosen = SHAPES[currentShape];
+    if (chosen) return chosen;
+    return base ? base.width / base.height : 1;
+  }
   let whitening = false; // a white-background job is running and owns the status bar
   let whiteNotice = ''; // why white background was switched off; stays visible until the next change
   const view = { cx: 0, cy: 0, zoom: 1 };
@@ -169,9 +182,9 @@
     let width = readInt(el.customW, MAX_CUSTOM_PX);
     let height = readInt(el.customH, MAX_CUSTOM_PX);
     const maxKb = readInt(el.customKb, 100000);
-    // One side given: keep the photo's own shape for the other side.
-    if (base && width && !height) height = Math.max(1, Math.round((width * base.height) / base.width));
-    if (base && height && !width) width = Math.max(1, Math.round((height * base.width) / base.height));
+    // One side given: the other follows the chosen shape (or the photo's own).
+    if (base && width && !height) height = Math.max(1, Math.round(width / shapeAspect()));
+    if (base && height && !width) width = Math.max(1, Math.round(height * shapeAspect()));
     return {
       width,
       height,
@@ -187,7 +200,7 @@
   function targetAspect() {
     const spec = currentSpec();
     if (spec.width && spec.height) return spec.width / spec.height;
-    return base ? base.width / base.height : 1;
+    return shapeAspect();
   }
 
   /** The part of the photo inside the frame, in source pixels. Also keeps the view inside the photo. */
@@ -1081,6 +1094,7 @@
     el.custom.hidden = preset.kind !== 'custom';
     el.compress.hidden = preset.kind !== 'compress';
     el.formats.hidden = preset.kind !== 'compress' && preset.kind !== 'custom';
+    markShapes();
     markFormats();
     el.cleanWrap.hidden = preset.kind !== 'signature';
     el.whiteWrap.hidden = preset.kind === 'signature';
@@ -1156,6 +1170,31 @@
     if (base) refresh();
   }
 
+  /**
+   * Shape buttons show for Compress to KB and Custom size, except when both a width and a height
+   * are typed: those already fix the shape.
+   */
+  function markShapes() {
+    const bothSides = readInt(el.customW, MAX_CUSTOM_PX) && readInt(el.customH, MAX_CUSTOM_PX);
+    el.shapes.hidden = !(preset.kind === 'compress' || (preset.kind === 'custom' && !bothSides));
+    el.shapeButtons.forEach((button) => {
+      const on = button.dataset.shape === currentShape;
+      button.classList.toggle('is-on', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  el.shapeButtons.forEach((button) =>
+    button.addEventListener('click', () => {
+      currentShape = button.dataset.shape;
+      markShapes();
+      if (!base) return;
+      resetView();
+      layoutStage();
+      refresh();
+    })
+  );
+
   function markFormats() {
     el.formatButtons.forEach((button) => {
       const on = button.dataset.format === currentFormat;
@@ -1185,6 +1224,7 @@
 
   [el.customW, el.customH, el.customKb].forEach((input) =>
     input.addEventListener('input', () => {
+      markShapes();
       if (!base) return;
       layoutStage();
       refresh();
