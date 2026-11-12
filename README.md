@@ -15,6 +15,7 @@ There are no dependencies and no server code. `node build.mjs` writes the finish
 | `/teletalk-photo-signature/` | Both sizes, for Teletalk job applications |
 | `/bcs-photo-signature/` | BCS (PSC): photo ≤ 300 × 300, 100 KB; signature ≤ 300 × 80, 60 KB |
 | `/primary-teacher-photo-signature/` | Primary assistant teacher (DPE): photo 300 × 300, signature 300 × 80 |
+| `/ntrca-photo-signature/` | NTRCA teacher recruitment: photo 300 × 300, signature 300 × 80 |
 | `/compress-image-kb/` | Compress to KB (keeps pixel size where it can), plus custom size |
 | `/about/`, `/privacy/` | About and privacy policy |
 

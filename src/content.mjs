@@ -181,6 +181,7 @@ const sizeCards = {
 <li><a href="{base}/teletalk-photo-signature/"><strong>টেলিটক চাকরির আবেদন</strong><span>ছবি ও স্বাক্ষর একসঙ্গে</span></a></li>
 <li><a href="{base}/bcs-photo-signature/"><strong>বিসিএস আবেদন</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/primary-teacher-photo-signature/"><strong>প্রাথমিক সহকারী শিক্ষক</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
+<li><a href="{base}/ntrca-photo-signature/"><strong>এনটিআরসিএ শিক্ষক নিয়োগ</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
 </ul>`,
   en: `<ul class="cards">
@@ -189,6 +190,7 @@ const sizeCards = {
 <li><a href="{base}/teletalk-photo-signature/"><strong>Teletalk job application</strong><span>Photo and signature together</span></a></li>
 <li><a href="{base}/bcs-photo-signature/"><strong>BCS application</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/primary-teacher-photo-signature/"><strong>Primary assistant teacher</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
+<li><a href="{base}/ntrca-photo-signature/"><strong>NTRCA teacher recruitment</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
 </ul>`,
 };
@@ -468,7 +470,53 @@ export const pages = [
       ],
       faq: faq.en,
     },
+  },  {
+    slug: 'ntrca-photo-signature',
+    presets: ['photo', 'signature', 'compress', 'custom'],
+    bn: {
+      title: 'এনটিআরসিএ শিক্ষক নিয়োগ আবেদনের ছবি 300×300 ও স্বাক্ষর 300×80 | SizeRight',
+      description:
+        'এনটিআরসিএ গণবিজ্ঞপ্তির মাধ্যমে বেসরকারি শিক্ষক নিয়োগের অনলাইন আবেদনের জন্য 300×300 পিক্সেলের ছবি ও 300×80 পিক্সেলের স্বাক্ষর বিনামূল্যে তৈরি করুন।',
+      h1: 'এনটিআরসিএ শিক্ষক নিয়োগ আবেদনের ছবি ও স্বাক্ষর',
+      lead: 'বেসরকারি শিক্ষক নিবন্ধন ও প্রত্যয়ন কর্তৃপক্ষের (এনটিআরসিএ) শিক্ষক নিয়োগ আবেদনে 300 × 300 পিক্সেলের ছবি ও 300 × 80 পিক্সেলের স্বাক্ষর লাগে। দুটিই এখানে তৈরি করুন।',
+      sections: [
+        {
+          h2: 'যে মাপ লাগে',
+          html: `${sizeTable.bn}
+<ul>
+<li>আবেদন করা হয় টেলিটকের এনটিআরসিএ পোর্টালে (ngi.teletalk.com.bd)।</li>
+<li>ফাইলের সর্বোচ্চ আকার (KB) বিজ্ঞপ্তিভেদে আলাদা হতে পারে। এই টুল ফাইলগুলো টেলিটকের সাধারণ সীমা, অর্থাৎ ছবি 100 KB ও স্বাক্ষর 60 KB-এর নিচে রাখে।</li>
+</ul>
+<p class="note">আবেদনের আগে <a href="https://www.ntrca.gov.bd" rel="noopener">ntrca.gov.bd</a>-এ বর্তমান গণবিজ্ঞপ্তির নির্দেশনা মিলিয়ে নিন। অন্য মাপ চাওয়া হলে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+        },
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+        { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'NTRCA Teacher Recruitment Application Photo 300×300 and Signature 300×80 | SizeRight',
+      description:
+        'Make the 300×300 px photo and 300×80 px signature for the NTRCA non-government teacher recruitment application in Bangladesh. Free, nothing is uploaded.',
+      h1: 'Photo and signature for NTRCA teacher recruitment applications',
+      lead: 'Teacher recruitment applications to the Non-Government Teachers’ Registration and Certification Authority (NTRCA) need a 300 × 300 pixel photo and a 300 × 80 pixel signature. Make both here.',
+      sections: [
+        {
+          h2: 'The sizes needed',
+          html: `${sizeTable.en}
+<ul>
+<li>Applications go through NTRCA’s Teletalk portal (ngi.teletalk.com.bd).</li>
+<li>The maximum file size (KB) can vary between circulars. This tool keeps the files under Teletalk’s usual limits: 100 KB for the photo and 60 KB for the signature.</li>
+</ul>
+<p class="note">Check the current circular’s instructions on <a href="https://www.ntrca.gov.bd" rel="noopener">ntrca.gov.bd</a> before applying. If it asks for a different size, use “Custom size” above.</p>`,
+        },
+        { h2: 'For a good photo', html: photoTips.en },
+        { h2: 'For a clean signature', html: signatureTips.en },
+      ],
+      faq: faq.en,
+    },
   },
+
 
   {
     slug: 'compress-image-kb',
