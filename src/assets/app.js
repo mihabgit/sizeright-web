@@ -73,6 +73,7 @@
     bar: $('[data-bar]'),
     barFill: $('[data-bar-fill]'),
     change: $('[data-change]'),
+    remove: $('[data-remove]'),
     result: $('[data-result]'),
     preview: $('[data-preview]'),
     checks: $('[data-checks]'),
@@ -1126,6 +1127,41 @@
 
   el.change.addEventListener('click', () => el.file.click());
 
+  /**
+   * Forgets the photo and everything made from it, and goes back to "Choose a photo". The form's
+   * settings (size, KB limit, format, shape) stay. Useful on shared computers.
+   */
+  function clearPhoto() {
+    runId++; // drop any compressing still under way
+    clearTimeout(fitTimer);
+    endFitStatus();
+    whitenRun++; // and any white-background job
+    whitening = false;
+    whiteNotice = '';
+    base = null;
+    cleaned = null;
+    whitened = null;
+    showStatus('');
+    showError('');
+    if (resultUrl) URL.revokeObjectURL(resultUrl);
+    resultUrl = null;
+    el.preview.removeAttribute('src');
+    el.download.removeAttribute('href');
+    el.checks.textContent = '';
+    const ctx = el.stage.getContext('2d');
+    ctx.clearRect(0, 0, el.stage.width, el.stage.height);
+    el.file.value = '';
+    el.editor.hidden = true;
+    el.result.hidden = true;
+    el.pick.hidden = false;
+  }
+
+  el.remove.addEventListener('click', () => {
+    clearPhoto();
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.file.focus({ preventScroll: true }); // keyboard users land on "Choose a photo"
+  });
+
   el.zoom.addEventListener('input', () => {
     view.zoom = Math.pow(MAX_ZOOM, Number(el.zoom.value) / 100);
     refresh();
@@ -1235,15 +1271,8 @@
     const target = el.next.dataset.nextPreset;
     if (!target) return; // a normal link to another page
     e.preventDefault();
+    clearPhoto();
     selectPreset(target);
-    base = null;
-    cleaned = null;
-    whitened = null;
-    whitenRun++;
-    showStatus('');
-    el.editor.hidden = true;
-    el.result.hidden = true;
-    el.pick.hidden = false;
     root.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 

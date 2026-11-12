@@ -159,6 +159,7 @@ ${tabs}
 <label class="check" data-clean-wrap hidden><input type="checkbox" data-clean checked>${escapeHtml(t.clean)}</label>
 <label class="check" data-white-wrap hidden><input type="checkbox" data-white>${escapeHtml(t.white)}</label>
 <button type="button" class="btn small" data-change>${escapeHtml(t.change)}</button>
+<button type="button" class="btn small" data-remove>${escapeHtml(t.remove)}</button>
 </div>
 <div class="status" data-status-wrap hidden>
 <p data-status role="status" aria-live="polite"></p>
@@ -174,6 +175,7 @@ ${tabs}
 <a class="btn primary" data-download download>${escapeHtml(t.download)}</a>
 <a class="btn" data-next hidden></a>
 </div>
+<p class="download-note">${escapeHtml(t.downloadNote)}</p>
 </div>
 </div>
 <p class="error" data-error role="alert" hidden></p>

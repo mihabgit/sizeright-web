@@ -689,6 +689,12 @@ input:focus-visible {
   flex: 1 1 200px;
 }
 
+.download-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
 .is-waiting {
   opacity: 0.55;
   pointer-events: none;
