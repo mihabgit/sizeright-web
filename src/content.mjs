@@ -1,0 +1,505 @@
+// All page text, in Bangla (bn) and English (en). To add a page for another form, add an entry to
+// `pages` with sizes you have checked against that form's own instructions.
+
+/** Sizes the tool can make. `next` suggests the signature after the photo. */
+export const presets = {
+  photo: { id: 'photo', kind: 'photo', width: 300, height: 300, maxKb: 100, fileStem: 'photo-300x300' },
+  signature: { id: 'signature', kind: 'signature', width: 300, height: 80, maxKb: 60, fileStem: 'signature-300x80' },
+  compress: { id: 'compress', kind: 'compress' },
+  custom: { id: 'custom', kind: 'custom' },
+};
+
+export const strings = {
+  bn: {
+    siteName: 'SizeRight',
+    otherLang: 'English',
+    themeToDark: 'ডার্ক মোড চালু করুন',
+    shareAlt: 'SizeRight: অনলাইন আবেদনের ছবি ও স্বাক্ষর সঠিক মাপে',
+    themeToLight: 'লাইট মোড চালু করুন',
+    presetLabels: { photo: 'ছবি', signature: 'স্বাক্ষর', compress: 'KB-তে ছোট করুন', custom: 'নিজের মাপ' },
+    choose: 'ছবি বাছাই করুন',
+    dropHint: 'অথবা ছবি এখানে টেনে আনুন',
+    stageLabel: 'ছবি কাটার ফ্রেম। টেনে সরান, তীর চিহ্ন দিয়েও সরানো যায়।',
+    hint: 'ছবি টেনে সরান এবং জুম করে ফ্রেমে ঠিকভাবে বসান',
+    zoom: 'জুম',
+    rotate: 'ঘোরান',
+    clean: 'কাগজ সাদা করুন',
+    progressLabel: 'অগ্রগতি',
+    white: 'সাদা ব্যাকগ্রাউন্ড',
+    change: 'অন্য ছবি নিন',
+    resultTitle: 'আপনার ফাইল',
+    previewAlt: 'তৈরি হওয়া ফাইলের প্রিভিউ',
+    download: 'ডাউনলোড করুন',
+    nextSignature: 'এবার স্বাক্ষর তৈরি করুন',
+    compressKb: 'সর্বোচ্চ ফাইলের আকার (KB)',
+    formatLabel: 'ফরম্যাট',
+    pngHint: 'PNG-তে ছবির প্রতিটি বিন্দু হুবহু থাকে, তাই ফাইল অনেক বড় হয়। KB সীমা কম হলে ছবি ছোট করা হয়; নির্দিষ্ট পিক্সেল মাপে হয়তো সীমার মধ্যে আসবে না। ছবির জন্য সাধারণত JPG ভালো।',
+    compressHint: 'ছবির মাপ যতটা সম্ভব একই থাকে; মান শুধু যতটুকু দরকার ততটুকুই কমে। সীমা খুব কম হলে ছবি একটু ছোট করা হয়, যাতে ঝাপসা না দেখায়।',
+    customW: 'প্রস্থ (px)',
+    customH: 'উচ্চতা (px)',
+    customKb: 'সর্বোচ্চ KB',
+    customHint: 'প্রস্থ ও উচ্চতা ফাঁকা রাখলে ছবির মাপ একই থাকে, শুধু ফাইলের আকার কমে।',
+    noscript: 'এই টুলটি চালাতে ব্রাউজারে জাভাস্ক্রিপ্ট চালু থাকতে হবে।',
+    faqTitle: 'সাধারণ প্রশ্ন',
+    appText: 'অ্যান্ড্রয়েড ফোনে ইন্টারনেট ছাড়াই ব্যবহার করতে চান? SizeRight অ্যাপ সম্পূর্ণ অফলাইনে কাজ করে।',
+    appButton: 'Google Play-তে দেখুন',
+    footAbout: 'আমাদের সম্পর্কে',
+    footPrivacy: 'গোপনীয়তা নীতি',
+    footNote: 'SizeRight একটি স্বাধীন টুল। কোনো সরকারি প্রতিষ্ঠান বা আবেদন পোর্টালের সঙ্গে এর সম্পর্ক নেই।',
+    js: {
+      max: 'সর্বোচ্চ',
+      customSpec: 'নিজের মাপ ও KB সীমা দিন · {format}',
+      compressSpec: 'সর্বোচ্চ {kb} KB · {format}',
+      compressNoLimit: 'KB সীমা লিখুন · {format}',
+      pngOverLimit: 'PNG ফাইলটি এই মাপে সীমার নিচে আনা যায়নি। JPG বা WEBP বেছে নিন, অথবা KB সীমা বাড়ান।',
+      compressing: 'ছবি ছোট করা হচ্ছে…',
+      sizeKept: 'ছবির মাপ একই আছে',
+      sizeReduced: 'সীমার মধ্যে আনতে ছবি একটু ছোট করা হয়েছে',
+      noLocation: 'লোকেশন তথ্য নেই',
+      whiteDownloading: 'প্রথমবারের জন্য প্রয়োজনীয় ফাইল নামানো হচ্ছে… {percent}%',
+      whitePreparing: 'প্রস্তুত করা হচ্ছে…',
+      whiteWorking: 'ব্যাকগ্রাউন্ড সাদা করা হচ্ছে… কয়েক সেকেন্ড লাগতে পারে।',
+      noPerson: 'ছবিতে কোনো মানুষ খুঁজে পাওয়া যায়নি, তাই ব্যাকগ্রাউন্ড বদলানো হয়নি।',
+      whiteError: 'সাদা ব্যাকগ্রাউন্ড চালু করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।',
+      loadError: 'এই ফাইলটি খোলা যায়নি। JPG বা PNG ছবি দিন।',
+      fitError: 'ফাইল তৈরি করা যায়নি। আবার চেষ্টা করুন।',
+      overLimit: 'ফাইলটি সীমার নিচে আনা যায়নি। KB সীমা বাড়ান অথবা মাপ ছোট করুন।',
+    },
+  },
+  en: {
+    siteName: 'SizeRight',
+    otherLang: 'বাংলা',
+    themeToDark: 'Switch to dark mode',
+    shareAlt: 'SizeRight: photo and signature for online forms, at the exact size',
+    themeToLight: 'Switch to light mode',
+    presetLabels: { photo: 'Photo', signature: 'Signature', compress: 'Compress to KB', custom: 'Custom size' },
+    choose: 'Choose a photo',
+    dropHint: 'or drop a photo here',
+    stageLabel: 'Crop frame. Drag to move the photo, or use the arrow keys.',
+    hint: 'Drag the photo and zoom until it sits well in the frame',
+    zoom: 'Zoom',
+    rotate: 'Rotate',
+    clean: 'Clean paper',
+    progressLabel: 'Progress',
+    white: 'White background',
+    change: 'Use another photo',
+    resultTitle: 'Your file',
+    previewAlt: 'Preview of the finished file',
+    download: 'Download',
+    nextSignature: 'Now make the signature',
+    compressKb: 'Maximum file size (KB)',
+    formatLabel: 'Format',
+    pngHint: 'PNG keeps every pixel exactly, so files are much bigger. Under a low KB limit the photo is made smaller, and at exact pixel sizes it may not fit at all. For photos, JPG is usually the better choice.',
+    compressHint: 'The photo keeps its pixel size where it can, and quality is lowered only as much as needed. If the limit is very low, the photo is made a little smaller instead of turning blocky.',
+    customW: 'Width (px)',
+    customH: 'Height (px)',
+    customKb: 'Max KB',
+    customHint: 'Leave width and height empty to keep the photo’s size and only reduce the file size.',
+    noscript: 'This tool needs JavaScript turned on in your browser.',
+    faqTitle: 'Common questions',
+    appText: 'Want it offline on an Android phone? The SizeRight app works with no internet at all.',
+    appButton: 'See it on Google Play',
+    footAbout: 'About',
+    footPrivacy: 'Privacy policy',
+    footNote: 'SizeRight is an independent tool. It is not connected to any government body or application portal.',
+    js: {
+      max: 'max',
+      customSpec: 'Enter your own size and KB limit · {format}',
+      compressSpec: 'Max {kb} KB · {format}',
+      compressNoLimit: 'Enter a KB limit · {format}',
+      pngOverLimit: 'The PNG file could not be brought under the limit at this size. Choose JPG or WEBP, or raise the KB limit.',
+      compressing: 'Compressing the photo…',
+      sizeKept: 'Pixel size kept',
+      sizeReduced: 'Made a little smaller to fit the limit',
+      noLocation: 'No location data',
+      whiteDownloading: 'Downloading what it needs, first time only… {percent}%',
+      whitePreparing: 'Getting ready…',
+      whiteWorking: 'Making the background white… this can take a few seconds.',
+      noPerson: 'No person was found in the photo, so the background was not changed.',
+      whiteError: 'White background could not be turned on. Check your internet connection and try again.',
+      loadError: 'This file could not be opened. Use a JPG or PNG photo.',
+      fitError: 'The file could not be made. Please try again.',
+      overLimit: 'The file could not be brought under the limit. Raise the KB limit or use a smaller size.',
+    },
+  },
+};
+
+const faq = {
+  bn: [
+    {
+      q: 'আমার ছবি কি কোনো সার্ভারে আপলোড হয়?',
+      a: 'না। ছবি কাটা, ছোট করা ও ফাইলের আকার কমানোর সব কাজ আপনার ব্রাউজারের ভেতরেই হয়। ছবি আপনার ফোন বা কম্পিউটার ছেড়ে কোথাও যায় না।',
+    },
+    {
+      q: 'ফাইল কি সত্যিই KB সীমার নিচে থাকবে?',
+      a: 'হ্যাঁ। টুলটি সীমার নিচে থাকে এমন সবচেয়ে ভালো মান খুঁজে নেয়। এখানে 1 KB = 1000 বাইট ধরা হয়, তাই পোর্টাল 1000 বা 1024 যেভাবেই হিসাব করুক, ফাইল সীমার নিচে থাকে।',
+    },
+    {
+      q: 'এটি কি বিনামূল্যে?',
+      a: 'হ্যাঁ, সম্পূর্ণ বিনামূল্যে। কোনো অ্যাকাউন্ট লাগে না এবং ছবিতে কোনো জলছাপ বসে না।',
+    },
+    {
+      q: 'ছবির লোকেশন তথ্য কি ফাইলে থেকে যায়?',
+      a: 'না। নতুন ফাইলে ক্যামেরার বাড়তি তথ্য, যেমন GPS লোকেশন, থাকে না।',
+    },
+    {
+      q: 'মোবাইল ফোনে কাজ করবে?',
+      a: 'হ্যাঁ। যেকোনো আধুনিক মোবাইল বা কম্পিউটার ব্রাউজারে কাজ করে।',
+    },
+  ],
+  en: [
+    {
+      q: 'Is my photo uploaded to a server?',
+      a: 'No. Cropping, resizing and compressing all happen inside your browser. The photo never leaves your phone or computer.',
+    },
+    {
+      q: 'Will the file really be under the KB limit?',
+      a: 'Yes. The tool finds the best quality that stays under the limit. It counts 1 KB as 1000 bytes, so the file is under the limit whether a portal counts 1000 or 1024.',
+    },
+    {
+      q: 'Is it free?',
+      a: 'Yes, completely free. There is no account and no watermark.',
+    },
+    {
+      q: 'Does the file keep the photo’s location data?',
+      a: 'No. The new file carries none of the camera’s extra data, such as GPS location.',
+    },
+    {
+      q: 'Does it work on a mobile phone?',
+      a: 'Yes. It works in any modern mobile or desktop browser.',
+    },
+  ],
+};
+
+/** Links to the ready-made size pages, shown as cards. `{base}` is "" for Bangla and "/en" for English. */
+const sizeCards = {
+  bn: `<ul class="cards">
+<li><a href="{base}/photo-300x300/"><strong>ছবি</strong><span>300 × 300 px · সর্বোচ্চ 100 KB</span></a></li>
+<li><a href="{base}/signature-300x80/"><strong>স্বাক্ষর</strong><span>300 × 80 px · সর্বোচ্চ 60 KB</span></a></li>
+<li><a href="{base}/teletalk-photo-signature/"><strong>টেলিটক চাকরির আবেদন</strong><span>ছবি ও স্বাক্ষর একসঙ্গে</span></a></li>
+<li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
+</ul>`,
+  en: `<ul class="cards">
+<li><a href="{base}/photo-300x300/"><strong>Photo</strong><span>300 × 300 px · max 100 KB</span></a></li>
+<li><a href="{base}/signature-300x80/"><strong>Signature</strong><span>300 × 80 px · max 60 KB</span></a></li>
+<li><a href="{base}/teletalk-photo-signature/"><strong>Teletalk job application</strong><span>Photo and signature together</span></a></li>
+<li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
+</ul>`,
+};
+
+const sizeTable = {
+  bn: `<table class="size-table">
+<thead><tr><th>ফাইল</th><th>মাপ</th><th>সর্বোচ্চ আকার</th></tr></thead>
+<tbody>
+<tr><td>রঙিন ছবি</td><td>300 × 300 px</td><td>100 KB</td></tr>
+<tr><td>স্বাক্ষর</td><td>300 × 80 px</td><td>60 KB</td></tr>
+</tbody></table>`,
+  en: `<table class="size-table">
+<thead><tr><th>File</th><th>Size</th><th>Max file size</th></tr></thead>
+<tbody>
+<tr><td>Colour photo</td><td>300 × 300 px</td><td>100 KB</td></tr>
+<tr><td>Signature</td><td>300 × 80 px</td><td>60 KB</td></tr>
+</tbody></table>`,
+};
+
+const photoTips = {
+  bn: `<ul>
+<li>সাম্প্রতিক ও স্পষ্ট ছবি ব্যবহার করুন।</li>
+<li>মুখ ফ্রেমের মাঝখানে রাখুন, মাথার ওপরে সামান্য ফাঁকা জায়গা থাকুক।</li>
+<li>পেছনের রং বা পোশাক নিয়ে আপনার বিজ্ঞপ্তিতে নিয়ম থাকলে তা মেনে চলুন।</li>
+<li>সাদা পটভূমি দরকার হলে “সাদা ব্যাকগ্রাউন্ড” চালু করুন।</li>
+</ul>`,
+  en: `<ul>
+<li>Use a recent, sharp photo.</li>
+<li>Keep the face in the middle of the frame with a little space above the head.</li>
+<li>Follow any rule in your notice about background colour or clothing.</li>
+<li>If you need a white backdrop, turn on “White background”.</li>
+</ul>`,
+};
+
+const signatureTips = {
+  bn: `<ul>
+<li>সাদা কাগজে কালো কালির কলম দিয়ে স্বাক্ষর করুন।</li>
+<li>ভালো আলোতে, ছায়া না ফেলে সোজাসুজি ছবি তুলুন।</li>
+<li>স্বাক্ষর যেন ফ্রেমের বেশির ভাগ জায়গা জুড়ে থাকে।</li>
+<li>“কাগজ সাদা করুন” চালু থাকলে ধূসর বা ছায়া পড়া কাগজ সাদা হয়ে যায়।</li>
+</ul>`,
+  en: `<ul>
+<li>Sign on white paper with a black pen.</li>
+<li>Photograph it straight on, in good light, without a shadow.</li>
+<li>Let the signature fill most of the frame.</li>
+<li>With “Clean paper” on, grey or shadowed paper turns white.</li>
+</ul>`,
+};
+
+export const pages = [
+  {
+    slug: '',
+    presets: ['photo', 'signature', 'compress', 'custom'],
+    bn: {
+      title: 'ছবি ও স্বাক্ষর রিসাইজ: 300×300 ছবি, 300×80 স্বাক্ষর | SizeRight',
+      description:
+        'অনলাইন আবেদনের ছবি 300×300 পিক্সেল (100 KB) ও স্বাক্ষর 300×80 পিক্সেল (60 KB) বিনামূল্যে তৈরি করুন। ছবি কোথাও আপলোড হয় না।',
+      h1: 'অনলাইন আবেদনের ছবি ও স্বাক্ষর, সঠিক মাপে',
+      lead: 'মাপ বেছে নিন, ছবি দিন, আর সঠিক পিক্সেল ও KB সীমার মধ্যে ফাইল ডাউনলোড করুন। সব কাজ আপনার ডিভাইসেই হয়; ছবি কোথাও আপলোড হয় না।',
+      sections: [
+        {
+          h2: 'কীভাবে ব্যবহার করবেন',
+          html: `<ol>
+<li>ছবি, স্বাক্ষর, KB-তে ছোট করুন বা নিজের মাপ বেছে নিন।</li>
+<li>“ছবি বাছাই করুন” চেপে গ্যালারি থেকে ছবি নিন।</li>
+<li>ছবি টেনে ও জুম করে ফ্রেমে ঠিকভাবে বসান।</li>
+<li>নিচে ফাইলের মাপ ও আকার মিলিয়ে দেখে ডাউনলোড করুন।</li>
+</ol>`,
+        },
+        { h2: 'তৈরি মাপ', html: sizeCards.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Resize Photo 300×300 and Signature 300×80 for Online Forms | SizeRight',
+      description:
+        'Make a 300×300 px photo (under 100 KB) and a 300×80 px signature (under 60 KB) for online applications. Free, and your photo is never uploaded.',
+      h1: 'Photo and signature for online forms, at the exact size',
+      lead: 'Choose a size, add your photo, and download a file with the right pixels under the KB limit. Everything happens on your device; the photo is never uploaded.',
+      sections: [
+        {
+          h2: 'How to use it',
+          html: `<ol>
+<li>Choose Photo, Signature, Compress to KB or Custom size.</li>
+<li>Press “Choose a photo” and pick one from your gallery.</li>
+<li>Drag and zoom the photo until it sits well in the frame.</li>
+<li>Check the size shown below, then download the file.</li>
+</ol>`,
+        },
+        { h2: 'Ready-made sizes', html: sizeCards.en },
+      ],
+      faq: faq.en,
+    },
+  },
+  {
+    slug: 'photo-300x300',
+    presets: ['photo'],
+    nextHref: '/signature-300x80/',
+    bn: {
+      title: 'ছবি 300×300 পিক্সেল ও 100 KB-এর মধ্যে রিসাইজ করুন | SizeRight',
+      description:
+        'পাসপোর্ট সাইজের ছবিকে ঠিক 300×300 পিক্সেল ও 100 KB-এর নিচে আনুন। বিনামূল্যে, কয়েক সেকেন্ডে, ছবি আপলোড ছাড়াই।',
+      h1: 'ছবি 300×300 পিক্সেল করুন (সর্বোচ্চ 100 KB)',
+      lead: 'রঙিন ছবিকে ঠিক 300 × 300 পিক্সেল ও 100 KB-এর নিচে আনুন, অনলাইন আবেদনে আপলোডের জন্য প্রস্তুত।',
+      sections: [
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+        { h2: 'অন্য মাপ', html: sizeCards.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Resize Photo to 300×300 Pixels Under 100 KB | SizeRight',
+      description:
+        'Make your photo exactly 300×300 pixels and under 100 KB for online application forms. Free, takes seconds, nothing is uploaded.',
+      h1: 'Resize a photo to 300×300 pixels (max 100 KB)',
+      lead: 'Bring a colour photo to exactly 300 × 300 pixels and under 100 KB, ready to upload to an online application.',
+      sections: [
+        { h2: 'For a good photo', html: photoTips.en },
+        { h2: 'Other sizes', html: sizeCards.en },
+      ],
+      faq: faq.en,
+    },
+  },
+  {
+    slug: 'signature-300x80',
+    presets: ['signature'],
+    bn: {
+      title: 'স্বাক্ষর 300×80 পিক্সেল ও 60 KB-এর মধ্যে রিসাইজ করুন | SizeRight',
+      description:
+        'কাগজে করা স্বাক্ষরের ছবিকে ঠিক 300×80 পিক্সেল ও 60 KB-এর নিচে আনুন। কাগজ সাদা করার সুবিধাসহ, বিনামূল্যে।',
+      h1: 'স্বাক্ষর 300×80 পিক্সেল করুন (সর্বোচ্চ 60 KB)',
+      lead: 'কাগজে করা স্বাক্ষরের ছবি তুলে ঠিক 300 × 80 পিক্সেল ও 60 KB-এর নিচে আনুন।',
+      sections: [
+        { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
+        { h2: 'অন্য মাপ', html: sizeCards.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Resize Signature to 300×80 Pixels Under 60 KB | SizeRight',
+      description:
+        'Turn a photo of your signature into a 300×80 pixel file under 60 KB, with the paper cleaned to white. Free, nothing is uploaded.',
+      h1: 'Resize a signature to 300×80 pixels (max 60 KB)',
+      lead: 'Photograph your signature on paper and bring it to exactly 300 × 80 pixels and under 60 KB.',
+      sections: [
+        { h2: 'For a clean signature', html: signatureTips.en },
+        { h2: 'Other sizes', html: sizeCards.en },
+      ],
+      faq: faq.en,
+    },
+  },
+  {
+    slug: 'teletalk-photo-signature',
+    presets: ['photo', 'signature', 'compress', 'custom'],
+    bn: {
+      title: 'টেলিটক চাকরির আবেদনের ছবি 300×300 ও স্বাক্ষর 300×80 | SizeRight',
+      description:
+        'টেলিটকের অনলাইন চাকরির আবেদনের জন্য 300×300 পিক্সেলের ছবি (100 KB) ও 300×80 পিক্সেলের স্বাক্ষর (60 KB) বিনামূল্যে তৈরি করুন।',
+      h1: 'টেলিটক চাকরির আবেদনের ছবি ও স্বাক্ষর',
+      lead: 'টেলিটকের মাধ্যমে নেওয়া অনলাইন চাকরির আবেদনে সাধারণত 300 × 300 পিক্সেলের রঙিন ছবি ও 300 × 80 পিক্সেলের স্বাক্ষর চাওয়া হয়। দুটিই এখানে তৈরি করুন।',
+      sections: [
+        {
+          h2: 'সাধারণত যে মাপ চাওয়া হয়',
+          html: `${sizeTable.bn}
+<p class="note">আবেদনের আগে আপনার নিয়োগ বিজ্ঞপ্তির নির্দেশনা মিলিয়ে নিন। সেখানে অন্য মাপ চাওয়া হলে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+        },
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+        { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Teletalk Job Application Photo 300×300 and Signature 300×80 | SizeRight',
+      description:
+        'Make the 300×300 px photo (100 KB) and 300×80 px signature (60 KB) usually asked for in Teletalk online job applications in Bangladesh. Free.',
+      h1: 'Photo and signature for Teletalk job applications',
+      lead: 'Online job applications taken through Teletalk in Bangladesh usually ask for a 300 × 300 pixel colour photo and a 300 × 80 pixel signature. Make both here.',
+      sections: [
+        {
+          h2: 'The sizes usually asked for',
+          html: `${sizeTable.en}
+<p class="note">Check the instructions in your own recruitment notice before applying. If it asks for a different size, use “Custom size” above.</p>`,
+        },
+        { h2: 'For a good photo', html: photoTips.en },
+        { h2: 'For a clean signature', html: signatureTips.en },
+      ],
+      faq: faq.en,
+    },
+  },
+  {
+    slug: 'compress-image-kb',
+    presets: ['compress', 'custom'],
+    bn: {
+      title: 'ছবি KB-তে ছোট করুন: 20 KB, 50 KB, 100 KB | SizeRight',
+      description:
+        'ছবির ফাইলের আকার 20 KB, 50 KB, 100 KB বা যেকোনো সীমার নিচে আনুন, যতটা সম্ভব পরিষ্কার রেখে। বিনামূল্যে, ছবি কোথাও আপলোড হয় না।',
+      h1: 'ছবি KB-তে ছোট করুন',
+      lead: 'সর্বোচ্চ KB লিখুন বা একটি বাটন বেছে নিন। ছবির মাপ যতটা সম্ভব একই রেখে ফাইল সীমার নিচে আনা হয়।',
+      sections: [
+        {
+          h2: 'কীভাবে কাজ করে',
+          html: `<ul>
+<li>সীমার নিচে থাকে এমন সবচেয়ে ভালো মান খুঁজে নেওয়া হয়, তাই ছবি দরকারের বেশি খারাপ হয় না।</li>
+<li>উন্নত JPG এনকোডার (MozJPEG) ব্যবহার করা হয়, যা সাধারণ ব্রাউজারের চেয়ে প্রায় এক-চতুর্থাংশ কম জায়গায় একই ছবি রাখে। তাই একই KB-তে ছবি বেশি পরিষ্কার থাকে।</li>
+<li>সীমা খুব কম হলে মান অনেক কমিয়ে ঝাপসা করার বদলে ছবিটি একটু ছোট করা হয়।</li>
+<li>ফর্মে নির্দিষ্ট পিক্সেল মাপ চাইলে “নিজের মাপ” ব্যবহার করুন।</li>
+</ul>`,
+        },
+        { h2: 'তৈরি মাপ', html: sizeCards.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Compress a Photo to KB: 20 KB, 50 KB, 100 KB | SizeRight',
+      description:
+        'Bring a photo under 20 KB, 50 KB, 100 KB or any limit while keeping it as sharp as possible. Free, and your photo is never uploaded.',
+      h1: 'Compress a photo to KB',
+      lead: 'Type the maximum KB or pick a button. The file is brought under the limit while keeping the photo’s pixel size where it can.',
+      sections: [
+        {
+          h2: 'How it works',
+          html: `<ul>
+<li>It finds the best quality that stays under the limit, so the photo is never worse than it needs to be.</li>
+<li>It uses an advanced JPG encoder (MozJPEG) that stores the same picture in about a quarter less space than a browser’s own, so the photo stays sharper at the same KB.</li>
+<li>If the limit is very low, the photo is made a little smaller instead of turning blocky.</li>
+<li>If a form asks for exact pixels, use “Custom size”.</li>
+</ul>`,
+        },
+        { h2: 'Ready-made sizes', html: sizeCards.en },
+      ],
+      faq: faq.en,
+    },
+  },
+  {
+    slug: 'about',
+    presets: [],
+    bn: {
+      title: 'আমাদের সম্পর্কে | SizeRight',
+      description: 'SizeRight অনলাইন আবেদনের ছবি ও স্বাক্ষর সঠিক মাপে আনার একটি বিনামূল্যের টুল।',
+      h1: 'SizeRight সম্পর্কে',
+      lead: 'অনলাইন আবেদনের ছবি ও স্বাক্ষর সঠিক পিক্সেল ও KB সীমায় আনার একটি সহজ, বিনামূল্যের টুল।',
+      sections: [
+        {
+          h2: 'কেন এই টুল',
+          html: `<p>অনলাইন ফর্মে ছবি ও স্বাক্ষর নির্দিষ্ট মাপে না হলে আপলোড হয় না। SizeRight সেই কাজটি কয়েক সেকেন্ডে করে দেয়, ছবি কোথাও আপলোড না করেই।</p>
+<p>SizeRight একটি স্বাধীন টুল। কোনো সরকারি প্রতিষ্ঠান বা আবেদন পোর্টালের সঙ্গে এর সম্পর্ক নেই। আবেদনের আগে সব সময় আপনার বিজ্ঞপ্তির নির্দেশনা মিলিয়ে নিন।</p>`,
+        },
+        { h2: 'যোগাযোগ', html: '{contact}' },
+      ],
+    },
+    en: {
+      title: 'About | SizeRight',
+      description: 'SizeRight is a free tool that brings photos and signatures to the exact size online forms ask for.',
+      h1: 'About SizeRight',
+      lead: 'A simple, free tool that brings photos and signatures to the exact pixels and KB limit an online form asks for.',
+      sections: [
+        {
+          h2: 'Why this tool',
+          html: `<p>Online forms reject a photo or signature that is not the exact size. SizeRight does that job in seconds, without uploading your photo anywhere.</p>
+<p>SizeRight is an independent tool. It is not connected to any government body or application portal. Always check the instructions in your own notice before applying.</p>`,
+        },
+        { h2: 'Contact', html: '{contact}' },
+      ],
+    },
+  },
+  {
+    slug: 'privacy',
+    presets: [],
+    bn: {
+      title: 'গোপনীয়তা নীতি | SizeRight',
+      description: 'SizeRight আপনার ছবি কোথাও আপলোড করে না। সব কাজ আপনার ব্রাউজারেই হয়।',
+      h1: 'গোপনীয়তা নীতি',
+      lead: 'সংক্ষেপে: আপনার ছবি আপনার ডিভাইসেই থাকে।',
+      sections: [
+        {
+          h2: 'আপনার ছবি',
+          html: `<p>আপনি যে ছবি বাছাই করেন তা শুধু আপনার ব্রাউজারের ভেতরে খোলা হয়। ছবি কাটা, ছোট করা ও ফাইল তৈরি সবই আপনার ফোন বা কম্পিউটারে হয়। ছবি বা তৈরি হওয়া ফাইল আমাদের কাছে বা অন্য কোনো সার্ভারে পাঠানো হয় না।</p>
+<p>ফাইল ছোট রাখতে আপনার ব্রাউজার jsDelivr থেকে ছবির এনকোডার নামিয়ে নেয়: JPG-এর জন্য MozJPEG (প্রায় 60 KB), আর আপনি বেছে নিলে WEBP ও PNG-এর এনকোডার। এতে শুধু সফটওয়্যার নামানো হয়; আপনার ছবি পাঠানো হয় না।</p>`,
+        },
+        {
+          h2: 'সাদা ব্যাকগ্রাউন্ড',
+          html: `<p>“সাদা ব্যাকগ্রাউন্ড” চালু করলে আপনার ব্রাউজার jsDelivr ও Hugging Face-এর সার্ভার থেকে প্রয়োজনীয় সফটওয়্যার ও মডেল ফাইল নামিয়ে নেয়। যেকোনো ডাউনলোডের মতো ওই সার্ভারগুলো আপনার আইপি ঠিকানা দেখতে পায়। ছবির কাজটি তখনও আপনার ডিভাইসেই হয়; ছবি কোথাও পাঠানো হয় না।</p>`,
+        },
+        {
+          h2: 'কুকি ও ট্র্যাকিং',
+          html: `<p>এই সাইট এখন কোনো বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং কুকি ব্যবহার করে না। ভবিষ্যতে এগুলো যোগ হলে এই পাতা হালনাগাদ করা হবে।</p>`,
+        },
+        {
+          h2: 'হোস্টিং',
+          html: `<p>যে প্রতিষ্ঠান সাইটটি হোস্ট করে, তারা যেকোনো ওয়েবসাইটের মতোই আপনার আইপি ঠিকানা ও ব্রাউজারের ধরনের মতো সাধারণ সার্ভার লগ রাখতে পারে।</p>`,
+        },
+      ],
+    },
+    en: {
+      title: 'Privacy policy | SizeRight',
+      description: 'SizeRight never uploads your photo. Everything happens in your browser.',
+      h1: 'Privacy policy',
+      lead: 'In short: your photo stays on your device.',
+      sections: [
+        {
+          h2: 'Your photos',
+          html: `<p>The photo you choose is opened only inside your browser. Cropping, resizing and making the file all happen on your phone or computer. Neither the photo nor the finished file is sent to us or to any other server.</p>
+<p>To keep files small, your browser downloads image encoders from jsDelivr: MozJPEG for JPG (about 60 KB), and the WEBP and PNG encoders when you choose those formats. This only fetches software; your photo is not sent.</p>`,
+        },
+        {
+          h2: 'White background',
+          html: `<p>When you turn on “White background”, your browser downloads the software and model files it needs from servers run by jsDelivr and Hugging Face. As with any download, those servers see your IP address. The work on the photo still happens on your device; the photo is not sent anywhere.</p>`,
+        },
+        {
+          h2: 'Cookies and tracking',
+          html: `<p>This site currently uses no advertising, analytics or tracking cookies. If that changes, this page will be updated.</p>`,
+        },
+        {
+          h2: 'Hosting',
+          html: `<p>The company that hosts the site may keep ordinary server logs, such as your IP address and browser type, as with any website.</p>`,
+        },
+      ],
+    },
+  },
+];

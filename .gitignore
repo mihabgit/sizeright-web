@@ -1,0 +1,11 @@
+# Build output: made by `node build.mjs`, and by the host when it builds from git
+dist/
+
+# Test photos dropped into this folder. Real people's photos must never be committed.
+/*.jpg
+/*.jpeg
+/*.png
+/*.heic
+/*.webp
+
+.DS_Store
