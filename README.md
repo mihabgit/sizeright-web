@@ -13,6 +13,8 @@ There are no dependencies and no server code. `node build.mjs` writes the finish
 | `/photo-300x300/` | Photo, 300 × 300 px, max 100 KB |
 | `/signature-300x80/` | Signature, 300 × 80 px, max 60 KB |
 | `/teletalk-photo-signature/` | Both sizes, for Teletalk job applications |
+| `/bcs-photo-signature/` | BCS (PSC): photo ≤ 300 × 300, 100 KB; signature ≤ 300 × 80, 60 KB |
+| `/primary-teacher-photo-signature/` | Primary assistant teacher (DPE): photo 300 × 300, signature 300 × 80 |
 | `/compress-image-kb/` | Compress to KB (keeps pixel size where it can), plus custom size |
 | `/about/`, `/privacy/` | About and privacy policy |
 
@@ -127,6 +129,18 @@ After it is live on its final address, add the site to Google Search Console and
 Add an entry to `pages` in `src/content.mjs`, and a preset in `presets` if the size is new. Only use
 sizes checked against that form's own instructions, and keep the note telling people to check their
 notice. Then add a card for it in `sizeCards` so other pages link to it.
+
+## Visit counter
+
+The "Total visits" line in every page's footer comes from `functions/api/visits.js`, a Cloudflare
+Pages Function backed by the D1 database `sizerightbd-visits` (bound as `DB` in `wrangler.toml`;
+the table is created by `migrations/0001_visits.sql`). A visit counts once per browser session.
+Only the total is stored. The line stays hidden where the function isn't running, such as in the
+local preview. To see or reset the number:
+
+```bash
+npx wrangler@4.154.0 d1 execute sizerightbd-visits --remote --command "SELECT count FROM visits"
+```
 
 ## If ads or analytics are added
 

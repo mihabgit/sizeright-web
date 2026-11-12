@@ -66,6 +66,28 @@ const THEME_SCRIPT = `<script>
 })();
 </script>`;
 
+// Total visits in the footer, from the counter at /api/visits (functions/api/visits.js). A visit is
+// counted once per browser session; later pages in the same session only read the total. The line
+// stays hidden if the counter can't be reached, such as in a local preview.
+const VISITS_KEY = 'sizeright-counted';
+const VISITS_SCRIPT = `<script>
+(function () {
+  var box = document.querySelector('[data-visits]');
+  if (!box || !window.fetch) return;
+  var counted = false;
+  try { counted = sessionStorage.getItem('${VISITS_KEY}') === '1'; } catch (e) {}
+  fetch('/api/visits', { method: counted ? 'GET' : 'POST' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || typeof data.total !== 'number') return;
+      if (!counted) { try { sessionStorage.setItem('${VISITS_KEY}', '1'); } catch (e) {} }
+      box.querySelector('[data-visits-count]').textContent = data.total.toLocaleString(box.dataset.locale);
+      box.hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>`;
+
 function contactHtml(lang) {
   const link = `<a href="${escapeHtml(config.playUrl)}" rel="noopener">Google Play</a>`;
   const email = config.contactEmail
@@ -261,8 +283,10 @@ ${appLink}
 <a href="${pagePath(lang, 'privacy')}">${escapeHtml(t.footPrivacy)}</a>
 </nav>
 <p>${escapeHtml(t.footNote)}</p>
+<p class="visits" data-visits data-locale="${lang === 'bn' ? 'bn-BD' : 'en-US'}" hidden>${escapeHtml(t.totalVisits)}: <strong data-visits-count></strong></p>
 </div></footer>
 ${THEME_SCRIPT}
+${VISITS_SCRIPT}
 </body>
 </html>
 `;

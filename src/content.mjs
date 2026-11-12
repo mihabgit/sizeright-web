@@ -15,6 +15,7 @@ export const strings = {
     otherLang: 'English',
     themeToDark: 'ডার্ক মোড চালু করুন',
     shareAlt: 'SizeRight: অনলাইন আবেদনের ছবি ও স্বাক্ষর সঠিক মাপে',
+    totalVisits: 'মোট ভিজিট',
     themeToLight: 'লাইট মোড চালু করুন',
     presetLabels: { photo: 'ছবি', signature: 'স্বাক্ষর', compress: 'KB-তে ছোট করুন', custom: 'নিজের মাপ' },
     choose: 'ছবি বাছাই করুন',
@@ -71,6 +72,7 @@ export const strings = {
     otherLang: 'বাংলা',
     themeToDark: 'Switch to dark mode',
     shareAlt: 'SizeRight: photo and signature for online forms, at the exact size',
+    totalVisits: 'Total visits',
     themeToLight: 'Switch to light mode',
     presetLabels: { photo: 'Photo', signature: 'Signature', compress: 'Compress to KB', custom: 'Custom size' },
     choose: 'Choose a photo',
@@ -177,12 +179,16 @@ const sizeCards = {
 <li><a href="{base}/photo-300x300/"><strong>ছবি</strong><span>300 × 300 px · সর্বোচ্চ 100 KB</span></a></li>
 <li><a href="{base}/signature-300x80/"><strong>স্বাক্ষর</strong><span>300 × 80 px · সর্বোচ্চ 60 KB</span></a></li>
 <li><a href="{base}/teletalk-photo-signature/"><strong>টেলিটক চাকরির আবেদন</strong><span>ছবি ও স্বাক্ষর একসঙ্গে</span></a></li>
+<li><a href="{base}/bcs-photo-signature/"><strong>বিসিএস আবেদন</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
+<li><a href="{base}/primary-teacher-photo-signature/"><strong>প্রাথমিক সহকারী শিক্ষক</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
 </ul>`,
   en: `<ul class="cards">
 <li><a href="{base}/photo-300x300/"><strong>Photo</strong><span>300 × 300 px · max 100 KB</span></a></li>
 <li><a href="{base}/signature-300x80/"><strong>Signature</strong><span>300 × 80 px · max 60 KB</span></a></li>
 <li><a href="{base}/teletalk-photo-signature/"><strong>Teletalk job application</strong><span>Photo and signature together</span></a></li>
+<li><a href="{base}/bcs-photo-signature/"><strong>BCS application</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
+<li><a href="{base}/primary-teacher-photo-signature/"><strong>Primary assistant teacher</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
 </ul>`,
 };
@@ -371,7 +377,99 @@ export const pages = [
       ],
       faq: faq.en,
     },
+  },  {
+    slug: 'bcs-photo-signature',
+    presets: ['photo', 'signature', 'compress', 'custom'],
+    bn: {
+      title: 'বিসিএস আবেদনের ছবি 300×300 (100 KB) ও স্বাক্ষর 300×80 (60 KB) | SizeRight',
+      description:
+        'বিসিএস অনলাইন আবেদনের জন্য সর্বোচ্চ 300×300 পিক্সেল ও 100 KB-এর ছবি এবং 300×80 পিক্সেল ও 60 KB-এর স্বাক্ষর বিনামূল্যে তৈরি করুন। ছবি আপলোড হয় না।',
+      h1: 'বিসিএস আবেদনের ছবি ও স্বাক্ষর',
+      lead: 'বাংলাদেশ সরকারি কর্ম কমিশনের (পিএসসি) বিসিএস আবেদনে সর্বোচ্চ 300 × 300 পিক্সেল ও 100 KB-এর রঙিন ছবি এবং সর্বোচ্চ 300 × 80 পিক্সেল ও 60 KB-এর স্বাক্ষর চাওয়া হয়। দুটিই এখানে তৈরি করুন।',
+      sections: [
+        {
+          h2: 'বিসিএসে যে মাপ চাওয়া হয়',
+          html: `${sizeTable.bn}
+<ul>
+<li>ছবি অনধিক তিন মাস আগে তোলা রঙিন ছবি হতে হবে, সানগ্লাস ছাড়া।</li>
+<li>আবেদন করা হয় পিএসসির টেলিটক পোর্টালে (bpsc.teletalk.com.bd)।</li>
+</ul>
+<p class="note">এই মাপ ৫০তম ও ৫১তম বিসিএসের বিজ্ঞপ্তি নিয়ে প্রকাশিত সংবাদ থেকে নেওয়া। প্রতিটি বিসিএসের নিয়ম আলাদা হতে পারে, তাই আবেদনের আগে <a href="https://bpsc.gov.bd" rel="noopener">bpsc.gov.bd</a>-এ বর্তমান বিজ্ঞপ্তি মিলিয়ে নিন। অন্য মাপ চাওয়া হলে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+        },
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+        { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'BCS Application Photo 300×300 (100 KB) and Signature 300×80 (60 KB) | SizeRight',
+      description:
+        'Make the photo (up to 300×300 px, 100 KB) and signature (up to 300×80 px, 60 KB) for a BCS online application in Bangladesh. Free, nothing is uploaded.',
+      h1: 'Photo and signature for BCS applications',
+      lead: 'BCS applications to the Bangladesh Public Service Commission (PSC) ask for a colour photo of at most 300 × 300 pixels and 100 KB, and a signature of at most 300 × 80 pixels and 60 KB. Make both here.',
+      sections: [
+        {
+          h2: 'The sizes BCS asks for',
+          html: `${sizeTable.en}
+<ul>
+<li>The photo must be a colour photo taken within the last three months, without sunglasses.</li>
+<li>Applications go through the PSC’s Teletalk portal (bpsc.teletalk.com.bd).</li>
+</ul>
+<p class="note">These sizes come from news reports of the 50th and 51st BCS circulars. Rules can change between BCS rounds, so check the current circular on <a href="https://bpsc.gov.bd" rel="noopener">bpsc.gov.bd</a> before applying. If it asks for a different size, use “Custom size” above.</p>`,
+        },
+        { h2: 'For a good photo', html: photoTips.en },
+        { h2: 'For a clean signature', html: signatureTips.en },
+      ],
+      faq: faq.en,
+    },
   },
+  {
+    slug: 'primary-teacher-photo-signature',
+    presets: ['photo', 'signature', 'compress', 'custom'],
+    bn: {
+      title: 'প্রাথমিক সহকারী শিক্ষক নিয়োগ আবেদনের ছবি 300×300 ও স্বাক্ষর 300×80 | SizeRight',
+      description:
+        'প্রাথমিক বিদ্যালয়ের সহকারী শিক্ষক নিয়োগের অনলাইন আবেদনের জন্য 300×300 পিক্সেলের ছবি ও 300×80 পিক্সেলের স্বাক্ষর বিনামূল্যে তৈরি করুন।',
+      h1: 'প্রাথমিক সহকারী শিক্ষক নিয়োগ আবেদনের ছবি ও স্বাক্ষর',
+      lead: 'প্রাথমিক শিক্ষা অধিদপ্তরের সহকারী শিক্ষক নিয়োগের আবেদনে 300 × 300 মাপের ছবি ও 300 × 80 মাপের স্বাক্ষর চাওয়া হয়। দুটিই এখানে তৈরি করুন।',
+      sections: [
+        {
+          h2: 'যে মাপ চাওয়া হয়',
+          html: `${sizeTable.bn}
+<ul>
+<li>আবেদন করা হয় dpe.teletalk.com.bd-এ।</li>
+<li>বিজ্ঞপ্তি নিয়ে প্রকাশিত সংবাদে ফাইলের সর্বোচ্চ আকার (KB) বলা নেই। এই টুল ফাইলগুলো টেলিটকের সাধারণ সীমা, অর্থাৎ ছবি 100 KB ও স্বাক্ষর 60 KB-এর নিচে রাখে।</li>
+</ul>
+<p class="note">এই মাপ ২০২৫ সালের সহকারী শিক্ষক নিয়োগ বিজ্ঞপ্তি নিয়ে প্রকাশিত সংবাদ থেকে নেওয়া। আবেদনের আগে <a href="https://dpe.gov.bd" rel="noopener">dpe.gov.bd</a>-এ বর্তমান বিজ্ঞপ্তি মিলিয়ে নিন। অন্য মাপ চাওয়া হলে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+        },
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+        { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Primary Assistant Teacher Application Photo 300×300 and Signature 300×80 | SizeRight',
+      description:
+        'Make the 300×300 px photo and 300×80 px signature for the primary school assistant teacher recruitment application in Bangladesh. Free, nothing is uploaded.',
+      h1: 'Photo and signature for primary assistant teacher applications',
+      lead: 'Assistant teacher recruitment by the Directorate of Primary Education asks for a 300 × 300 photo and a 300 × 80 signature. Make both here.',
+      sections: [
+        {
+          h2: 'The sizes asked for',
+          html: `${sizeTable.en}
+<ul>
+<li>Applications go through dpe.teletalk.com.bd.</li>
+<li>News reports of the circular don’t state a maximum file size (KB). This tool keeps the files under Teletalk’s usual limits: 100 KB for the photo and 60 KB for the signature.</li>
+</ul>
+<p class="note">These sizes come from news reports of the 2025 assistant teacher recruitment circular. Check the current circular on <a href="https://dpe.gov.bd" rel="noopener">dpe.gov.bd</a> before applying. If it asks for a different size, use “Custom size” above.</p>`,
+        },
+        { h2: 'For a good photo', html: photoTips.en },
+        { h2: 'For a clean signature', html: signatureTips.en },
+      ],
+      faq: faq.en,
+    },
+  },
+
   {
     slug: 'compress-image-kb',
     presets: ['compress', 'custom'],
@@ -468,7 +566,8 @@ export const pages = [
         },
         {
           h2: 'কুকি ও ট্র্যাকিং',
-          html: `<p>এই সাইট এখন কোনো বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং কুকি ব্যবহার করে না। ভবিষ্যতে এগুলো যোগ হলে এই পাতা হালনাগাদ করা হবে।</p>`,
+          html: `<p>এই সাইট এখন কোনো বিজ্ঞাপন, অ্যানালিটিক্স বা ট্র্যাকিং কুকি ব্যবহার করে না। ভবিষ্যতে এগুলো যোগ হলে এই পাতা হালনাগাদ করা হবে।</p>
+<p>পাতার নিচের “মোট ভিজিট” সংখ্যাটির জন্য শুধু একটি মোট সংখ্যা রাখা হয়। আপনার আইপি ঠিকানা বা অন্য কোনো তথ্য রাখা হয় না। একই ব্রাউজার সেশনে বারবার গুনতি না করতে আপনার ব্রাউজারে একটি ছোট চিহ্ন রাখা হয়, যা ব্রাউজার বন্ধ করলে মুছে যায়।</p>`,
         },
         {
           h2: 'হোস্টিং',
@@ -493,7 +592,8 @@ export const pages = [
         },
         {
           h2: 'Cookies and tracking',
-          html: `<p>This site currently uses no advertising, analytics or tracking cookies. If that changes, this page will be updated.</p>`,
+          html: `<p>This site currently uses no advertising, analytics or tracking cookies. If that changes, this page will be updated.</p>
+<p>The “Total visits” number at the bottom of each page stores only a running total. Your IP address and other details are not kept. To avoid counting the same visit twice, your browser keeps a small marker for the current session, which is cleared when you close the browser.</p>`,
         },
         {
           h2: 'Hosting',

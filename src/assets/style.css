@@ -173,6 +173,15 @@ a {
   margin: 0;
 }
 
+.site-foot .visits {
+  margin-top: 10px;
+}
+
+.site-foot .visits strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 /* ---------- text ---------- */
 
 main {

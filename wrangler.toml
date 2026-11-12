@@ -1,0 +1,11 @@
+# Cloudflare Pages settings, read by `wrangler pages deploy` (locally and in GitHub Actions).
+name = "sizerightbd"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-20"
+
+# The visit counter's database (functions/api/visits.js).
+[[d1_databases]]
+binding = "DB"
+database_name = "sizerightbd-visits"
+database_id = "d7ee2193-cef9-48ca-8f4b-9932c6a2c75c"
+migrations_dir = "migrations"
