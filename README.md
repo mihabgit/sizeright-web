@@ -19,6 +19,7 @@ There are no dependencies and no server code. `node build.mjs` writes the finish
 | `/police-photo-signature/` | Bangladesh Police recruitment (Oct 2026 circular): photo 300 × 300, signature 300 × 80 |
 | `/army-officer-cadet-photo/` | Army officer cadet (join.army.mil.bd): photo 300 × 300, under 100 KB, no signature |
 | `/gst-admission-photo/` | GST university admission (2025–26 notice): photo 300 × 300 JPG, white background, max 100 KB, no signature |
+| `/du-admission-photo/` | Dhaka University admission (2025–26): photo 460–480 × 600–620 px, 30–200 KB; made at 470 × 610, padded up to 30 KB if needed |
 | `/compress-image-kb/` | Compress to KB (keeps pixel size where it can), plus custom size |
 | `/about/`, `/privacy/` | About and privacy policy |
 

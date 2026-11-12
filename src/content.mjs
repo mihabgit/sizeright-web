@@ -6,6 +6,9 @@ export const presets = {
   photo: { id: 'photo', kind: 'photo', width: 300, height: 300, maxKb: 100, fileStem: 'photo-300x300' },
   signature: { id: 'signature', kind: 'signature', width: 300, height: 80, maxKb: 60, fileStem: 'signature-300x80' },
   compress: { id: 'compress', kind: 'compress' },
+  // Dhaka University admission: 460-480 x 600-620 px (2025-26) and 360-540 x 540-720 px (2024-25),
+  // 30-200 KB. 470 x 610 sits inside both years' ranges.
+  duPhoto: { id: 'duPhoto', kind: 'photo', width: 470, height: 610, maxKb: 200, minKb: 30, fileStem: 'du-photo-470x610' },
   custom: { id: 'custom', kind: 'custom' },
 };
 
@@ -17,7 +20,7 @@ export const strings = {
     shareAlt: 'SizeRight: অনলাইন আবেদনের ছবি ও স্বাক্ষর সঠিক মাপে',
     totalVisits: 'মোট ভিজিট',
     themeToLight: 'লাইট মোড চালু করুন',
-    presetLabels: { photo: 'ছবি', signature: 'স্বাক্ষর', compress: 'KB-তে ছোট করুন', custom: 'নিজের মাপ' },
+    presetLabels: { photo: 'ছবি', duPhoto: 'ঢাবি ভর্তির ছবি', signature: 'স্বাক্ষর', compress: 'KB-তে ছোট করুন', custom: 'নিজের মাপ' },
     choose: 'ছবি বাছাই করুন',
     dropHint: 'অথবা ছবি এখানে টেনে আনুন',
     stageLabel: 'ছবি কাটার ফ্রেম। টেনে সরান, তীর চিহ্ন দিয়েও সরানো যায়।',
@@ -74,7 +77,7 @@ export const strings = {
     shareAlt: 'SizeRight: photo and signature for online forms, at the exact size',
     totalVisits: 'Total visits',
     themeToLight: 'Switch to light mode',
-    presetLabels: { photo: 'Photo', signature: 'Signature', compress: 'Compress to KB', custom: 'Custom size' },
+    presetLabels: { photo: 'Photo', duPhoto: 'DU admission photo', signature: 'Signature', compress: 'Compress to KB', custom: 'Custom size' },
     choose: 'Choose a photo',
     dropHint: 'or drop a photo here',
     stageLabel: 'Crop frame. Drag to move the photo, or use the arrow keys.',
@@ -185,6 +188,7 @@ const sizeCards = {
 <li><a href="{base}/police-photo-signature/"><strong>বাংলাদেশ পুলিশ নিয়োগ</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/army-officer-cadet-photo/"><strong>সেনাবাহিনী অফিসার ক্যাডেট</strong><span>ছবি 300 × 300 · সর্বোচ্চ 100 KB</span></a></li>
 <li><a href="{base}/gst-admission-photo/"><strong>গুচ্ছ বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 300 × 300 · সাদা ব্যাকগ্রাউন্ড · 100 KB</span></a></li>
+<li><a href="{base}/du-admission-photo/"><strong>ঢাকা বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 470 × 610 · 30–200 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
 </ul>`,
   en: `<ul class="cards">
@@ -197,6 +201,7 @@ const sizeCards = {
 <li><a href="{base}/police-photo-signature/"><strong>Bangladesh Police recruitment</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/army-officer-cadet-photo/"><strong>Army officer cadet</strong><span>Photo 300 × 300 · max 100 KB</span></a></li>
 <li><a href="{base}/gst-admission-photo/"><strong>GST university admission</strong><span>Photo 300 × 300 · white background · 100 KB</span></a></li>
+<li><a href="{base}/du-admission-photo/"><strong>Dhaka University admission</strong><span>Photo 470 × 610 · 30–200 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
 </ul>`,
 };
@@ -670,7 +675,57 @@ export const pages = [
       ],
       faq: faq.en,
     },
+  },  {
+    slug: 'du-admission-photo',
+    presets: ['duPhoto', 'compress', 'custom'],
+    bn: {
+      title: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি আবেদনের ছবি: প্রস্থ 460–480, উচ্চতা 600–620 পিক্সেল, 30–200 KB | SizeRight',
+      description:
+        'ঢাকা বিশ্ববিদ্যালয়ের (ঢাবি) স্নাতক প্রথম বর্ষ ভর্তির আবেদনের জন্য সঠিক মাপের ছবি (470×610 পিক্সেল, 30–200 KB, JPG) বিনামূল্যে তৈরি করুন।',
+      h1: 'ঢাকা বিশ্ববিদ্যালয় ভর্তি আবেদনের ছবি',
+      lead: 'ঢাবির স্নাতক প্রথম বর্ষ ভর্তির আবেদনে লম্বাটে ছবি লাগে: প্রস্থ 460–480 পিক্সেল, উচ্চতা 600–620 পিক্সেল, আকার 30–200 KB, JPG। এই টুল 470 × 610 পিক্সেলে তৈরি করে, যা এই সীমার মধ্যে পড়ে।',
+      sections: [
+        {
+          h2: 'ছবির নিয়ম',
+          html: `<table class="size-table">
+<thead><tr><th>ফাইল</th><th>মাপ</th><th>আকার</th></tr></thead>
+<tbody><tr><td>ছবি (JPG)</td><td>প্রস্থ 460–480 × উচ্চতা 600–620 px</td><td>30–200 KB</td></tr></tbody></table>
+<ul>
+<li>এই টুল ছবি বানায় 470 × 610 পিক্সেলে। এটি ২০২৫-২৬ শিক্ষাবর্ষের সীমার (460–480 × 600–620) এবং আগের বছরের সীমার (360–540 × 540–720) দুটোর মধ্যেই পড়ে।</li>
+<li>ফাইল কমপক্ষে 30 KB হতে হয়। খুব সাদামাটা ছবি এর চেয়ে ছোট হলে টুল ফাইলের ভেতরে ফাঁকা জায়গা যোগ করে 30 KB-এর ওপরে নেয়; ছবি একই থাকে।</li>
+<li>আবেদন করা হয় admission.eis.du.ac.bd-এ। প্রতিবেদনে স্বাক্ষরের কথা বলা নেই।</li>
+</ul>
+<p class="note">এই মাপ ২০২৫-২৬ শিক্ষাবর্ষের ঢাবি ভর্তি নিয়ে প্রথম আলোর প্রতিবেদন থেকে নেওয়া। ২০২৬-২৭ শিক্ষাবর্ষের আবেদন সবে শুরু হয়েছে, তাই admission.eis.du.ac.bd-এর নির্দেশনা মিলিয়ে নিন। মাপ বদলালে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+        },
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Dhaka University Admission Photo: 460–480 × 600–620 px, 30–200 KB | SizeRight',
+      description:
+        'Make the photo for a Dhaka University (DU) undergraduate admission application at the right size: 470×610 px, 30–200 KB, JPG. Free, nothing is uploaded.',
+      h1: 'Photo for Dhaka University admission applications',
+      lead: 'DU undergraduate admission applications need a portrait photo 460–480 pixels wide and 600–620 pixels tall, 30–200 KB, JPG. This tool makes it at 470 × 610 pixels, inside that range.',
+      sections: [
+        {
+          h2: 'Photo rules',
+          html: `<table class="size-table">
+<thead><tr><th>File</th><th>Size</th><th>File size</th></tr></thead>
+<tbody><tr><td>Photo (JPG)</td><td>460–480 wide × 600–620 tall px</td><td>30–200 KB</td></tr></tbody></table>
+<ul>
+<li>This tool makes the photo at 470 × 610 pixels, which fits both the 2025–26 range (460–480 × 600–620) and the previous year’s (360–540 × 540–720).</li>
+<li>The file must be at least 30 KB. If a very plain photo comes out smaller, the tool pads the file with empty space to take it over 30 KB; the picture is unchanged.</li>
+<li>Applications go through admission.eis.du.ac.bd. The reports don’t mention a signature.</li>
+</ul>
+<p class="note">These sizes come from Prothom Alo’s report on the 2025–26 DU admission. Applications for 2026–27 have just opened, so check the instructions on admission.eis.du.ac.bd. If the size has changed, use “Custom size” above.</p>`,
+        },
+        { h2: 'For a good photo', html: photoTips.en },
+      ],
+      faq: faq.en,
+    },
   },
+
 
 
 

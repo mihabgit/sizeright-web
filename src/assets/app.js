@@ -157,6 +157,10 @@
         height: preset.height,
         maxBytes: preset.maxKb * 1000,
         maxKb: preset.maxKb,
+        // Portals count 1 KB as 1000 or 1024 bytes. For an upper limit 1000 is the safe reading;
+        // for a lower limit 1024 is, plus a little margin.
+        minBytes: preset.minKb ? preset.minKb * 1024 + 512 : null,
+        minKb: preset.minKb || null,
         allowDownscale: false,
         fileStem: preset.fileStem,
         format: 'jpg',
@@ -935,6 +939,34 @@
   }
 
 
+  /**
+   * Some forms also set a minimum file size (Dhaka University: 30 KB). A plain photo can encode
+   * smaller than that even at top quality, so the file is padded with JPG comment segments, which
+   * every decoder skips. The picture itself is unchanged.
+   */
+  async function padJpeg(blob, minBytes) {
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    if (bytes[0] !== 0xff || bytes[1] !== 0xd8) return blob; // not a JPG
+    // Insert after the JFIF header (APP0) when there is one, so the file still starts as a JFIF.
+    let at = 2;
+    if (bytes[2] === 0xff && bytes[3] === 0xe0) at = 4 + ((bytes[4] << 8) | bytes[5]);
+    let missing = minBytes - bytes.length;
+    const parts = [bytes.subarray(0, at)];
+    while (missing > 0) {
+      const payload = Math.min(65533, Math.max(1, missing - 4));
+      const segment = new Uint8Array(4 + payload);
+      segment[0] = 0xff;
+      segment[1] = 0xfe; // COM: a comment, ignored when the image is shown
+      segment[2] = (payload + 2) >> 8;
+      segment[3] = (payload + 2) & 0xff;
+      segment.fill(0x20, 4); // spaces
+      parts.push(segment);
+      missing -= segment.length;
+    }
+    parts.push(bytes.subarray(at));
+    return new Blob(parts, { type: 'image/jpeg' });
+  }
+
   // ---------- result ----------
 
   function addCheck(ok, text) {
@@ -958,8 +990,13 @@
 
     el.checks.textContent = '';
     addCheck(true, `${result.width} × ${result.height} px`);
-    const limit = result.spec.maxKb ? ` (${T.max} ${result.spec.maxKb} KB)` : '';
-    addCheck(result.fits, formatKb(result.blob.size) + limit);
+    const limit = result.spec.minKb
+      ? ` (${result.spec.minKb}–${result.spec.maxKb} KB)`
+      : result.spec.maxKb
+        ? ` (${T.max} ${result.spec.maxKb} KB)`
+        : '';
+    const bigEnough = !result.spec.minBytes || result.blob.size >= result.spec.minBytes;
+    addCheck(result.fits && bigEnough, formatKb(result.blob.size) + limit);
     addCheck(true, FORMATS[result.spec.format].label);
     addCheck(true, T.noLocation);
 
@@ -1000,6 +1037,9 @@
       }, SLOW_FIT_MS);
       try {
         const result = await fit(run);
+        if (result && result.spec.minBytes && result.blob.size < result.spec.minBytes && result.spec.format === 'jpg') {
+          result.blob = await padJpeg(result.blob, result.spec.minBytes);
+        }
         if (result && run === runId) showResult(result);
       } catch (_) {
         if (run === runId) showError(T.fitError);
@@ -1024,6 +1064,7 @@
       const kb = readInt(el.compressKb, 100000);
       return (kb ? T.compressSpec.replace('{kb}', String(kb)) : T.compressNoLimit).replace('{format}', label);
     }
+    if (p.minKb) return `${p.width} × ${p.height} px · ${p.minKb}–${p.maxKb} KB · JPG`;
     return `${p.width} × ${p.height} px · ${T.max} ${p.maxKb} KB · JPG`;
   }
 
