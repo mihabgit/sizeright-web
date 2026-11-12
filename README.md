@@ -23,6 +23,7 @@ There are no dependencies and no server code. `node build.mjs` writes the finish
 | `/cu-admission-photo-signature/` | Chittagong University admission (2025–26 guide): photo 300 × 300 up to 200 KB, signature 300 × 80 up to 150 KB |
 | `/buet-admission-photo-signature/` | BUET admission (2025–26 prospectus): photo 300 × 350 up to 75 KB, signature 300 × 80 up to 20 KB, white background |
 | `/ru-admission-photo/` | Rajshahi University admission (2025–26 report; same in 2021, 2022): photo 300 × 400 JPG, white background, max 100 KB, no signature |
+| `/nu-admission-photo/` | National University honours admission (2025–26 circular, guideline, applicant manual): photo 120 × 150 JPG, max 50 KB, no signature |
 | `/compress-image-kb/` | Compress to KB (keeps pixel size where it can), plus custom size |
 | `/about/`, `/privacy/` | About and privacy policy |
 
