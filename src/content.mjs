@@ -14,6 +14,8 @@ export const presets = {
   // signature about 300x80 px, max 20 KB; JPG; white background for both.
   buetPhoto: { id: 'buetPhoto', kind: 'photo', width: 300, height: 350, maxKb: 75, fileStem: 'buet-photo-300x350' },
   buetSignature: { id: 'buetSignature', kind: 'signature', width: 300, height: 80, maxKb: 20, fileStem: 'buet-signature-300x80' },
+  // Rajshahi University admission: 300x400 px colour JPG, max 100 KB (2021, 2022 and 2025-26 reports).
+  ruPhoto: { id: 'ruPhoto', kind: 'photo', width: 300, height: 400, maxKb: 100, fileStem: 'ru-photo-300x400' },
   // Dhaka University admission: 460-480 x 600-620 px (2025-26) and 360-540 x 540-720 px (2024-25),
   // 30-200 KB. 470 x 610 sits inside both years' ranges.
   duPhoto: { id: 'duPhoto', kind: 'photo', width: 470, height: 610, maxKb: 200, minKb: 30, fileStem: 'du-photo-470x610' },
@@ -28,7 +30,7 @@ export const strings = {
     shareAlt: 'SizeRight: অনলাইন আবেদনের ছবি ও স্বাক্ষর সঠিক মাপে',
     totalVisits: 'মোট ভিজিট',
     themeToLight: 'লাইট মোড চালু করুন',
-    presetLabels: { photo: 'ছবি', duPhoto: 'ঢাবি ভর্তির ছবি', cuPhoto: 'ছবি', cuSignature: 'স্বাক্ষর', buetPhoto: 'ছবি', buetSignature: 'স্বাক্ষর', signature: 'স্বাক্ষর', compress: 'KB-তে ছোট করুন', custom: 'নিজের মাপ' },
+    presetLabels: { photo: 'ছবি', duPhoto: 'ঢাবি ভর্তির ছবি', cuPhoto: 'ছবি', cuSignature: 'স্বাক্ষর', buetPhoto: 'ছবি', buetSignature: 'স্বাক্ষর', ruPhoto: 'রাবি ভর্তির ছবি', signature: 'স্বাক্ষর', compress: 'KB-তে ছোট করুন', custom: 'নিজের মাপ' },
     choose: 'ছবি বাছাই করুন',
     dropHint: 'অথবা ছবি এখানে টেনে আনুন',
     stageLabel: 'ছবি কাটার ফ্রেম। টেনে সরান, তীর চিহ্ন দিয়েও সরানো যায়।',
@@ -89,7 +91,7 @@ export const strings = {
     shareAlt: 'SizeRight: photo and signature for online forms, at the exact size',
     totalVisits: 'Total visits',
     themeToLight: 'Switch to light mode',
-    presetLabels: { photo: 'Photo', duPhoto: 'DU admission photo', cuPhoto: 'Photo', cuSignature: 'Signature', buetPhoto: 'Photo', buetSignature: 'Signature', signature: 'Signature', compress: 'Compress to KB', custom: 'Custom size' },
+    presetLabels: { photo: 'Photo', duPhoto: 'DU admission photo', cuPhoto: 'Photo', cuSignature: 'Signature', buetPhoto: 'Photo', buetSignature: 'Signature', ruPhoto: 'RU admission photo', signature: 'Signature', compress: 'Compress to KB', custom: 'Custom size' },
     choose: 'Choose a photo',
     dropHint: 'or drop a photo here',
     stageLabel: 'Crop frame. Drag to move the photo, or use the arrow keys.',
@@ -207,6 +209,7 @@ const sizeCards = {
 <li><a href="{base}/du-admission-photo/"><strong>ঢাকা বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 470 × 610 · 30–200 KB</span></a></li>
 <li><a href="{base}/cu-admission-photo-signature/"><strong>চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 300 × 300 · 200 KB · স্বাক্ষর 300 × 80 · 150 KB</span></a></li>
 <li><a href="{base}/buet-admission-photo-signature/"><strong>বুয়েট ভর্তি</strong><span>ছবি 300 × 350 · 75 KB · স্বাক্ষর 300 × 80 · 20 KB</span></a></li>
+<li><a href="{base}/ru-admission-photo/"><strong>রাজশাহী বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 300 × 400 · সাদা ব্যাকগ্রাউন্ড · 100 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
 </ul>`,
   en: `<ul class="cards">
@@ -222,6 +225,7 @@ const sizeCards = {
 <li><a href="{base}/du-admission-photo/"><strong>Dhaka University admission</strong><span>Photo 470 × 610 · 30–200 KB</span></a></li>
 <li><a href="{base}/cu-admission-photo-signature/"><strong>Chittagong University admission</strong><span>Photo 300 × 300 · 200 KB · signature 300 × 80 · 150 KB</span></a></li>
 <li><a href="{base}/buet-admission-photo-signature/"><strong>BUET admission</strong><span>Photo 300 × 350 · 75 KB · signature 300 × 80 · 20 KB</span></a></li>
+<li><a href="{base}/ru-admission-photo/"><strong>Rajshahi University admission</strong><span>Photo 300 × 400 · white background · 100 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
 </ul>`,
 };
@@ -856,7 +860,59 @@ export const pages = [
       ],
       faq: faq.en,
     },
+  },  {
+    slug: 'ru-admission-photo',
+    presets: ['ruPhoto', 'compress', 'custom'],
+    bn: {
+      title: 'রাজশাহী বিশ্ববিদ্যালয় ভর্তি আবেদনের ছবি 300×400, সাদা ব্যাকগ্রাউন্ড, 100 KB | SizeRight',
+      description:
+        'রাজশাহী বিশ্ববিদ্যালয়ের (রাবি) স্নাতক প্রথম বর্ষ ভর্তির আবেদনের জন্য সাদা ব্যাকগ্রাউন্ডের 300×400 পিক্সেল, 100 KB-এর মধ্যে রঙিন JPG ছবি বিনামূল্যে তৈরি করুন।',
+      h1: 'রাজশাহী বিশ্ববিদ্যালয় ভর্তি আবেদনের ছবি',
+      lead: 'রাবির ভর্তি আবেদনে 300 × 400 পিক্সেলের লম্বাটে, স্পষ্ট রঙিন JPG ছবি লাগে, আকার 100 KB-এর বেশি নয়, পেছনে সাদা ব্যাকগ্রাউন্ড। “সাদা ব্যাকগ্রাউন্ড” চালু করে এখানেই তৈরি করুন।',
+      sections: [
+        {
+          h2: 'ছবির নিয়ম',
+          html: `<table class="size-table">
+<thead><tr><th>ফাইল</th><th>মাপ</th><th>সর্বোচ্চ আকার</th></tr></thead>
+<tbody><tr><td>রঙিন ছবি (JPG)</td><td>300 × 400 px</td><td>100 KB</td></tr></tbody></table>
+<ul>
+<li>সদ্য তোলা, স্পষ্ট (স্টুডিও মানের) রঙিন ছবি। পেছনে সাদা ব্যাকগ্রাউন্ড থাকবে; গাছপালা বা প্রাকৃতিক দৃশ্য চলবে না। দরকার হলে ওপরে “সাদা ব্যাকগ্রাউন্ড” চালু করুন।</li>
+<li>স্কুল বা কলেজের ড্রেস পরা ছবি চলবে না, সফটওয়্যার দিয়ে ইফেক্ট দেওয়া ছবিও না।</li>
+<li>আবেদনে দেওয়া ছবিই ভর্তিতে ব্যবহার হয়। ফি জমার পর আবেদনের সময়ের মধ্যে “Student Panel”-এর “Update Photo” দিয়ে ছবি বদলানো যায়।</li>
+<li>আবেদনে স্বাক্ষর আপলোডের কথা বলা হয়নি।</li>
+</ul>
+<p class="note">এই নিয়ম ২০২৫-২৬ শিক্ষাবর্ষের রাবি ভর্তি নিয়ে প্রথম আলোর প্রতিবেদন থেকে নেওয়া; ২০২১ ও ২০২২ সালের প্রতিবেদনেও একই মাপ (300 × 400, 100 KB)। ২০২৬-২৭ শিক্ষাবর্ষের আবেদনের আগে admission.ru.ac.bd-এর ছবি নির্দেশিকা মিলিয়ে নিন। মাপ বদলালে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+        },
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Rajshahi University Admission Photo 300×400, White Background, 100 KB | SizeRight',
+      description:
+        'Make the 300×400 px colour JPG photo with a white background, up to 100 KB, for a Rajshahi University (RU) first-year admission application. Free, nothing is uploaded.',
+      h1: 'Photo for Rajshahi University admission applications',
+      lead: 'RU admission applications need a portrait, sharp colour JPG photo of 300 × 400 pixels, no larger than 100 KB, on a white background. Turn on “White background” and make it here.',
+      sections: [
+        {
+          h2: 'Photo rules',
+          html: `<table class="size-table">
+<thead><tr><th>File</th><th>Size</th><th>Max file size</th></tr></thead>
+<tbody><tr><td>Colour photo (JPG)</td><td>300 × 400 px</td><td>100 KB</td></tr></tbody></table>
+<ul>
+<li>A recent, sharp (studio quality) colour photo with a white background; no trees or scenery behind. Turn on “White background” above if needed.</li>
+<li>No school or college uniform, and no software effects.</li>
+<li>The photo you submit is the one used for admission. After paying the fee you can change it during the application period with “Update Photo” in the “Student Panel”.</li>
+<li>No signature upload is mentioned.</li>
+</ul>
+<p class="note">These rules come from Prothom Alo’s report on the 2025–26 RU admission; reports from 2021 and 2022 give the same size (300 × 400, 100 KB). Before applying for 2026–27, check the photo instructions on admission.ru.ac.bd. If the size has changed, use “Custom size” above.</p>`,
+        },
+        { h2: 'For a good photo', html: photoTips.en },
+      ],
+      faq: faq.en,
+    },
   },
+
 
 
 
