@@ -6,6 +6,10 @@ export const presets = {
   photo: { id: 'photo', kind: 'photo', width: 300, height: 300, maxKb: 100, fileStem: 'photo-300x300' },
   signature: { id: 'signature', kind: 'signature', width: 300, height: 80, maxKb: 60, fileStem: 'signature-300x80' },
   compress: { id: 'compress', kind: 'compress' },
+  // Chittagong University admission (2025-26 application process guide): same pixels as the
+  // standard sizes, but larger file limits, which allow a sharper file.
+  cuPhoto: { id: 'cuPhoto', kind: 'photo', width: 300, height: 300, maxKb: 200, fileStem: 'cu-photo-300x300' },
+  cuSignature: { id: 'cuSignature', kind: 'signature', width: 300, height: 80, maxKb: 150, fileStem: 'cu-signature-300x80' },
   // Dhaka University admission: 460-480 x 600-620 px (2025-26) and 360-540 x 540-720 px (2024-25),
   // 30-200 KB. 470 x 610 sits inside both years' ranges.
   duPhoto: { id: 'duPhoto', kind: 'photo', width: 470, height: 610, maxKb: 200, minKb: 30, fileStem: 'du-photo-470x610' },
@@ -20,7 +24,7 @@ export const strings = {
     shareAlt: 'SizeRight: অনলাইন আবেদনের ছবি ও স্বাক্ষর সঠিক মাপে',
     totalVisits: 'মোট ভিজিট',
     themeToLight: 'লাইট মোড চালু করুন',
-    presetLabels: { photo: 'ছবি', duPhoto: 'ঢাবি ভর্তির ছবি', signature: 'স্বাক্ষর', compress: 'KB-তে ছোট করুন', custom: 'নিজের মাপ' },
+    presetLabels: { photo: 'ছবি', duPhoto: 'ঢাবি ভর্তির ছবি', cuPhoto: 'ছবি', cuSignature: 'স্বাক্ষর', signature: 'স্বাক্ষর', compress: 'KB-তে ছোট করুন', custom: 'নিজের মাপ' },
     choose: 'ছবি বাছাই করুন',
     dropHint: 'অথবা ছবি এখানে টেনে আনুন',
     stageLabel: 'ছবি কাটার ফ্রেম। টেনে সরান, তীর চিহ্ন দিয়েও সরানো যায়।',
@@ -77,7 +81,7 @@ export const strings = {
     shareAlt: 'SizeRight: photo and signature for online forms, at the exact size',
     totalVisits: 'Total visits',
     themeToLight: 'Switch to light mode',
-    presetLabels: { photo: 'Photo', duPhoto: 'DU admission photo', signature: 'Signature', compress: 'Compress to KB', custom: 'Custom size' },
+    presetLabels: { photo: 'Photo', duPhoto: 'DU admission photo', cuPhoto: 'Photo', cuSignature: 'Signature', signature: 'Signature', compress: 'Compress to KB', custom: 'Custom size' },
     choose: 'Choose a photo',
     dropHint: 'or drop a photo here',
     stageLabel: 'Crop frame. Drag to move the photo, or use the arrow keys.',
@@ -189,6 +193,7 @@ const sizeCards = {
 <li><a href="{base}/army-officer-cadet-photo/"><strong>সেনাবাহিনী অফিসার ক্যাডেট</strong><span>ছবি 300 × 300 · সর্বোচ্চ 100 KB</span></a></li>
 <li><a href="{base}/gst-admission-photo/"><strong>গুচ্ছ বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 300 × 300 · সাদা ব্যাকগ্রাউন্ড · 100 KB</span></a></li>
 <li><a href="{base}/du-admission-photo/"><strong>ঢাকা বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 470 × 610 · 30–200 KB</span></a></li>
+<li><a href="{base}/cu-admission-photo-signature/"><strong>চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 300 × 300 · 200 KB · স্বাক্ষর 300 × 80 · 150 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
 </ul>`,
   en: `<ul class="cards">
@@ -202,6 +207,7 @@ const sizeCards = {
 <li><a href="{base}/army-officer-cadet-photo/"><strong>Army officer cadet</strong><span>Photo 300 × 300 · max 100 KB</span></a></li>
 <li><a href="{base}/gst-admission-photo/"><strong>GST university admission</strong><span>Photo 300 × 300 · white background · 100 KB</span></a></li>
 <li><a href="{base}/du-admission-photo/"><strong>Dhaka University admission</strong><span>Photo 470 × 610 · 30–200 KB</span></a></li>
+<li><a href="{base}/cu-admission-photo-signature/"><strong>Chittagong University admission</strong><span>Photo 300 × 300 · 200 KB · signature 300 × 80 · 150 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
 </ul>`,
 };
@@ -724,7 +730,63 @@ export const pages = [
       ],
       faq: faq.en,
     },
+  },  {
+    slug: 'cu-admission-photo-signature',
+    presets: ['cuPhoto', 'cuSignature', 'compress', 'custom'],
+    bn: {
+      title: 'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি আবেদনের ছবি 300×300 (200 KB) ও স্বাক্ষর 300×80 (150 KB) | SizeRight',
+      description:
+        'চট্টগ্রাম বিশ্ববিদ্যালয়ের (চবি) ভর্তি আবেদনের জন্য 300×300 পিক্সেল ও 200 KB পর্যন্ত ছবি এবং 300×80 পিক্সেল ও 150 KB পর্যন্ত স্বাক্ষর বিনামূল্যে তৈরি করুন।',
+      h1: 'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি আবেদনের ছবি ও স্বাক্ষর',
+      lead: 'চবির ভর্তি আবেদনে প্রোফাইলে 300 × 300 পিক্সেলের ছবি (200 KB) ও 300 × 80 পিক্সেলের স্বাক্ষর (150 KB) আপলোড করতে হয়। পিক্সেল মাপ সাধারণ মাপের মতোই, তবে KB সীমা বেশি, তাই ফাইল আরও পরিষ্কার রাখা যায়।',
+      sections: [
+        {
+          h2: 'যে মাপ চাওয়া হয়',
+          html: `<table class="size-table">
+<thead><tr><th>ফাইল</th><th>মাপ</th><th>সর্বোচ্চ আকার</th></tr></thead>
+<tbody>
+<tr><td>ছবি</td><td>300 × 300 px</td><td>200 KB</td></tr>
+<tr><td>স্বাক্ষর</td><td>300 × 80 px</td><td>150 KB</td></tr>
+</tbody></table>
+<ul>
+<li>চবির ভর্তি ওয়েবসাইটের “আবেদন প্রক্রিয়া” নির্দেশিকায় বলা আছে: সঠিক মাপের (Size: 200KB; Resolution: 300x300 pixels) সদ্য তোলা স্পষ্ট ফরমাল ছবি (চেহারা অনাবৃত), আর স্বাক্ষর Size: 150KB; Resolution: 300x80 pixels।</li>
+<li>ছবি ও স্বাক্ষর আপলোড করা হয় admission.cu.ac.bd-এ আবেদনকারীর প্রোফাইল থেকে।</li>
+</ul>
+<p class="note">এই মাপ ২০২৫-২৬ শিক্ষাবর্ষের নির্দেশিকা থেকে নেওয়া। ২০২৬-২৭ শিক্ষাবর্ষের আবেদনের আগে admission.cu.ac.bd-এ বর্তমান নির্দেশিকা মিলিয়ে নিন। মাপ বদলালে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+        },
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+        { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Chittagong University Admission Photo 300×300 (200 KB) and Signature 300×80 (150 KB) | SizeRight',
+      description:
+        'Make the photo (300×300 px, up to 200 KB) and signature (300×80 px, up to 150 KB) for a University of Chittagong (CU) admission application. Free, nothing is uploaded.',
+      h1: 'Photo and signature for Chittagong University admission applications',
+      lead: 'CU admission applications need a 300 × 300 pixel photo (200 KB) and a 300 × 80 pixel signature (150 KB), uploaded to the applicant’s profile. The pixel sizes are the usual ones, but the KB limits are higher, so the files can stay sharper.',
+      sections: [
+        {
+          h2: 'The sizes asked for',
+          html: `<table class="size-table">
+<thead><tr><th>File</th><th>Size</th><th>Max file size</th></tr></thead>
+<tbody>
+<tr><td>Photo</td><td>300 × 300 px</td><td>200 KB</td></tr>
+<tr><td>Signature</td><td>300 × 80 px</td><td>150 KB</td></tr>
+</tbody></table>
+<ul>
+<li>The “Application Process” guide on CU’s admission website asks for a recent, clear, formal photo with the face uncovered at “Size: 200KB; Resolution: 300x300 pixels”, and a signature at “Size: 150KB; Resolution: 300x80 pixels”.</li>
+<li>Both are uploaded from the applicant’s profile on admission.cu.ac.bd.</li>
+</ul>
+<p class="note">These sizes come from the guide for the 2025–26 session. Before applying for 2026–27, check the current guide on admission.cu.ac.bd. If the size has changed, use “Custom size” above.</p>`,
+        },
+        { h2: 'For a good photo', html: photoTips.en },
+        { h2: 'For a clean signature', html: signatureTips.en },
+      ],
+      faq: faq.en,
+    },
   },
+
 
 
 
