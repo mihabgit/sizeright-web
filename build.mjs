@@ -108,10 +108,10 @@ function toolHtml(page, lang) {
   const list = page.presets.map((id) => {
     const preset = { ...presets[id], label: t.presetLabels[id] };
     if (id === 'photo') {
-      // After the photo, offer the signature: on this page if it has that tab, otherwise on its own page.
-      preset.next = page.presets.includes('signature')
-        ? { label: t.nextSignature, preset: 'signature' }
-        : { label: t.nextSignature, href: base(lang) + page.nextHref };
+      // After the photo, offer the signature: on this page if it has that tab, otherwise on its own
+      // page. Forms that take no signature (nextHref left out) get no such link.
+      if (page.presets.includes('signature')) preset.next = { label: t.nextSignature, preset: 'signature' };
+      else if (page.nextHref) preset.next = { label: t.nextSignature, href: base(lang) + page.nextHref };
     }
     return preset;
   });

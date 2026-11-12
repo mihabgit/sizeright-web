@@ -183,6 +183,7 @@ const sizeCards = {
 <li><a href="{base}/primary-teacher-photo-signature/"><strong>প্রাথমিক সহকারী শিক্ষক</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/ntrca-photo-signature/"><strong>এনটিআরসিএ শিক্ষক নিয়োগ</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
 <li><a href="{base}/police-photo-signature/"><strong>বাংলাদেশ পুলিশ নিয়োগ</strong><span>ছবি 300 × 300 · স্বাক্ষর 300 × 80</span></a></li>
+<li><a href="{base}/army-officer-cadet-photo/"><strong>সেনাবাহিনী অফিসার ক্যাডেট</strong><span>ছবি 300 × 300 · সর্বোচ্চ 100 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
 </ul>`,
   en: `<ul class="cards">
@@ -193,6 +194,7 @@ const sizeCards = {
 <li><a href="{base}/primary-teacher-photo-signature/"><strong>Primary assistant teacher</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/ntrca-photo-signature/"><strong>NTRCA teacher recruitment</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
 <li><a href="{base}/police-photo-signature/"><strong>Bangladesh Police recruitment</strong><span>Photo 300 × 300 · signature 300 × 80</span></a></li>
+<li><a href="{base}/army-officer-cadet-photo/"><strong>Army officer cadet</strong><span>Photo 300 × 300 · max 100 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
 </ul>`,
 };
@@ -564,7 +566,57 @@ export const pages = [
       ],
       faq: faq.en,
     },
+  },  {
+    slug: 'army-officer-cadet-photo',
+    presets: ['photo', 'compress', 'custom'],
+    bn: {
+      title: 'সেনাবাহিনী অফিসার ক্যাডেট আবেদনের ছবি 300×300, 100 KB-এর কম | SizeRight',
+      description:
+        'বাংলাদেশ সেনাবাহিনীতে অফিসার ক্যাডেট (বিএমএ দীর্ঘমেয়াদি কোর্স) আবেদনের জন্য 300×300 পিক্সেল ও 100 KB-এর কম ছবি বিনামূল্যে তৈরি করুন।',
+      h1: 'সেনাবাহিনী অফিসার ক্যাডেট আবেদনের ছবি',
+      lead: 'বাংলাদেশ সেনাবাহিনীতে অফিসার ক্যাডেট হিসেবে আবেদনের (join.army.mil.bd) ছবি হতে হবে 300 × 300 পিক্সেল ও 100 KB-এর কম। এখানে তৈরি করুন।',
+      sections: [
+        {
+          h2: 'যে মাপ চাওয়া হয়',
+          html: `<table class="size-table">
+<thead><tr><th>ফাইল</th><th>মাপ</th><th>সর্বোচ্চ আকার</th></tr></thead>
+<tbody><tr><td>রঙিন ছবি</td><td>300 × 300 px</td><td>100 KB-এর কম</td></tr></tbody></table>
+<ul>
+<li>join.army.mil.bd-এর “How to apply” পাতায় বলা আছে: প্রস্থ 300px, উচ্চতা 300px, ছবির আকার 100KB-এর কম, ধরন jpg/jpeg/png।</li>
+<li>এই পোর্টালে স্বাক্ষর আপলোড করতে বলা হয়নি।</li>
+<li>পাতায় দেখানো সঠিক ছবিগুলোতে মুখ সামনের দিকে, মাঝখানে ও স্পষ্ট।</li>
+</ul>
+<p class="note">এই মাপ অফিসার ক্যাডেট (বিএমএ দীর্ঘমেয়াদি কোর্স) আবেদনের জন্য। সৈনিক পদের আবেদন অন্য পোর্টালে নেওয়া হয় এবং সেখানে নিয়ম আলাদা হতে পারে। আবেদনের আগে <a href="https://join.army.mil.bd" rel="noopener">join.army.mil.bd</a>-এ বর্তমান নির্দেশনা মিলিয়ে নিন।</p>`,
+        },
+        { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: 'Bangladesh Army Officer Cadet Application Photo 300×300, Under 100 KB | SizeRight',
+      description:
+        'Make the 300×300 px photo under 100 KB for a Bangladesh Army officer cadet (BMA Long Course) application at join.army.mil.bd. Free, nothing is uploaded.',
+      h1: 'Photo for Bangladesh Army officer cadet applications',
+      lead: 'Officer cadet applications to the Bangladesh Army (join.army.mil.bd) need a photo of 300 × 300 pixels, under 100 KB. Make it here.',
+      sections: [
+        {
+          h2: 'The size asked for',
+          html: `<table class="size-table">
+<thead><tr><th>File</th><th>Size</th><th>Max file size</th></tr></thead>
+<tbody><tr><td>Colour photo</td><td>300 × 300 px</td><td>Under 100 KB</td></tr></tbody></table>
+<ul>
+<li>The “How to apply” page on join.army.mil.bd says: width 300px, height 300px, image size must be less than 100KB, image type must be jpg/jpeg/png.</li>
+<li>This portal doesn’t ask for a signature.</li>
+<li>The valid sample photos on that page show the face front-on, centred and clear.</li>
+</ul>
+<p class="note">These rules are for officer cadet (BMA Long Course) applications. Soldier (sainik) applications go through a different portal, where the rules may differ. Check the current instructions on <a href="https://join.army.mil.bd" rel="noopener">join.army.mil.bd</a> before applying.</p>`,
+        },
+        { h2: 'For a good photo', html: photoTips.en },
+      ],
+      faq: faq.en,
+    },
   },
+
 
 
 

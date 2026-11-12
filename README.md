@@ -17,6 +17,7 @@ There are no dependencies and no server code. `node build.mjs` writes the finish
 | `/primary-teacher-photo-signature/` | Primary assistant teacher (DPE): photo 300 × 300, signature 300 × 80 |
 | `/ntrca-photo-signature/` | NTRCA teacher recruitment: photo 300 × 300, signature 300 × 80 |
 | `/police-photo-signature/` | Bangladesh Police recruitment (Oct 2026 circular): photo 300 × 300, signature 300 × 80 |
+| `/army-officer-cadet-photo/` | Army officer cadet (join.army.mil.bd): photo 300 × 300, under 100 KB, no signature |
 | `/compress-image-kb/` | Compress to KB (keeps pixel size where it can), plus custom size |
 | `/about/`, `/privacy/` | About and privacy policy |
 
