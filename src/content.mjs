@@ -215,7 +215,8 @@ const sizeCards = {
 <li><a href="{base}/ru-admission-photo/"><strong>রাজশাহী বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 300 × 400 · সাদা ব্যাকগ্রাউন্ড · 100 KB</span></a></li>
 <li><a href="{base}/nu-admission-photo/"><strong>জাতীয় বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 120 × 150 · সর্বোচ্চ 50 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
-</ul>`,
+</ul>
+<p class="kb-links">KB অনুযায়ী ছবি ছোট করুন: <a href="{base}/resize-image-20kb/">20 KB</a> · <a href="{base}/resize-image-50kb/">50 KB</a> · <a href="{base}/resize-image-100kb/">100 KB</a> · <a href="{base}/resize-image-200kb/">200 KB</a></p>`,
   en: `<ul class="cards">
 <li><a href="{base}/photo-300x300/"><strong>Photo</strong><span>300 × 300 px · max 100 KB</span></a></li>
 <li><a href="{base}/signature-300x80/"><strong>Signature</strong><span>300 × 80 px · max 60 KB</span></a></li>
@@ -232,7 +233,8 @@ const sizeCards = {
 <li><a href="{base}/ru-admission-photo/"><strong>Rajshahi University admission</strong><span>Photo 300 × 400 · white background · 100 KB</span></a></li>
 <li><a href="{base}/nu-admission-photo/"><strong>National University admission</strong><span>Photo 120 × 150 · max 50 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
-</ul>`,
+</ul>
+<p class="kb-links">Reduce a photo by KB: <a href="{base}/resize-image-20kb/">20 KB</a> · <a href="{base}/resize-image-50kb/">50 KB</a> · <a href="{base}/resize-image-100kb/">100 KB</a> · <a href="{base}/resize-image-200kb/">200 KB</a></p>`,
 };
 
 const sizeTable = {
@@ -280,15 +282,75 @@ const signatureTips = {
 </ul>`,
 };
 
+/**
+ * A page for one KB limit, for searches like “resize image to 100kb”. The tool opens on “Compress to
+ * KB” with that limit filled in. `uses` lists forms on this site that ask for that limit.
+ */
+function kbPage(kb, uses) {
+  const list = (lang) =>
+    `<ul>\n${uses.map((u) => `<li><a href="{base}/${u.slug}/">${u[lang]}</a></li>`).join('\n')}\n</ul>`;
+  return {
+    slug: `resize-image-${kb}kb`,
+    presets: ['compress', 'custom'],
+    compressKb: kb,
+    bn: {
+      title: `Photo Resizer ${kb}KB: ছবির সাইজ ${kb} KB-এর নিচে আনুন | SizeRight`,
+      description: `ছবির সাইজ ${kb} KB-এর নিচে কমান, পিক্সেল মাপ যতটা সম্ভব একই রেখে। JPG, PNG বা WEBP; বিনামূল্যে, ছবি কোথাও আপলোড হয় না।`,
+      h1: `ছবি ${kb} KB-এর নিচে আনুন`,
+      lead: `ছবি দিন, ফাইলটি ${kb} KB-এর নিচে নেমে আসবে, যতটা সম্ভব পরিষ্কার থেকে। অন্য সীমা লাগলে ওপরের ঘরে KB বদলে দিন।`,
+      sections: [
+        {
+          h2: `যেসব আবেদনে ${kb} KB সীমা`,
+          html: `${list('bn')}\n<p class="note">ফর্মে নির্দিষ্ট পিক্সেল মাপও চাইলে ওপরের তালিকা থেকে সেই ফর্মের পাতা খুলুন; সেখানে মাপ ও KB দুটোই মিলিয়ে ফাইল তৈরি হয়। এই পাতার টুল শুধু KB কমায়, ছবির মাপ যতটা সম্ভব একই রাখে।</p>`,
+        },
+        {
+          h2: 'কীভাবে কাজ করে',
+          html: `<ul>
+<li>${kb} KB-এর নিচে থাকে এমন সবচেয়ে ভালো মান খুঁজে নেওয়া হয়, তাই ছবি দরকারের বেশি খারাপ হয় না।</li>
+<li>উন্নত JPG এনকোডার (MozJPEG) একই KB-তে সাধারণ ব্রাউজারের চেয়ে বেশি পরিষ্কার ছবি রাখে।</li>
+<li>বড় ছবিকে ${kb} KB-এ আনতে মান অনেক কমাতে হলে ঝাপসা করার বদলে ছবিটি একটু ছোট করা হয়।</li>
+<li>এখানে 1 KB = 1000 বাইট ধরা হয়, তাই পোর্টাল যেভাবেই হিসাব করুক, ফাইল সীমার নিচে থাকে।</li>
+</ul>`,
+        },
+        { h2: 'অন্য মাপ', html: sizeCards.bn },
+      ],
+      faq: faq.bn,
+    },
+    en: {
+      title: `Resize Image to ${kb}KB Online Free (JPG) | SizeRight`,
+      description: `Reduce a photo to under ${kb} KB while keeping its pixel size where possible. JPG, PNG or WEBP; free, and your photo is never uploaded.`,
+      h1: `Resize a photo to under ${kb} KB`,
+      lead: `Add a photo and the file comes out under ${kb} KB, as sharp as it can be. Need another limit? Change the KB box above.`,
+      sections: [
+        {
+          h2: `Forms with a ${kb} KB limit`,
+          html: `${list('en')}\n<p class="note">If a form also asks for exact pixels, open that form’s page from the list above; it makes the file to both the size and the KB limit. The tool on this page only reduces KB and keeps the photo’s size where it can.</p>`,
+        },
+        {
+          h2: 'How it works',
+          html: `<ul>
+<li>It finds the best quality that stays under ${kb} KB, so the photo is never worse than it needs to be.</li>
+<li>An advanced JPG encoder (MozJPEG) keeps the photo sharper at the same KB than a browser’s own encoder.</li>
+<li>If reaching ${kb} KB would make a large photo blocky, it is made a little smaller instead.</li>
+<li>It counts 1 KB as 1000 bytes, so the file is under the limit however the portal counts.</li>
+</ul>`,
+        },
+        { h2: 'Other sizes', html: sizeCards.en },
+      ],
+      faq: faq.en,
+    },
+  };
+}
+
 export const pages = [
   {
     slug: '',
     presets: ['photo', 'signature', 'compress', 'custom'],
     bn: {
-      title: 'ছবি ও স্বাক্ষর রিসাইজ: 300×300 ছবি, 300×80 স্বাক্ষর | SizeRight',
+      title: 'Photo Resizer 300×300 ও Signature Resize 300×80: ছবি ও স্বাক্ষর রিসাইজ অনলাইন | SizeRight',
       description:
-        'অনলাইন আবেদনের ছবি 300×300 পিক্সেল (100 KB) ও স্বাক্ষর 300×80 পিক্সেল (60 KB) বিনামূল্যে তৈরি করুন। ছবি কোথাও আপলোড হয় না।',
-      h1: 'অনলাইন আবেদনের ছবি ও স্বাক্ষর, সঠিক মাপে',
+        'ফ্রি অনলাইন photo resizer: অনলাইন আবেদনের ছবি 300×300 পিক্সেল (100 KB) ও স্বাক্ষর 300×80 পিক্সেল (60 KB) রিসাইজ করুন, ছবির সাইজ KB-তে কমান। টেলিটক, বিসিএস ও গুচ্ছ আবেদনের জন্য; ছবি কোথাও আপলোড হয় না।',
+      h1: 'অনলাইন আবেদনের ছবি ও স্বাক্ষর রিসাইজ, সঠিক মাপে',
       lead: 'মাপ বেছে নিন, ছবি দিন, আর সঠিক পিক্সেল ও KB সীমার মধ্যে ফাইল ডাউনলোড করুন। সব কাজ আপনার ডিভাইসেই হয়; ছবি কোথাও আপলোড হয় না।',
       sections: [
         {
@@ -305,10 +367,10 @@ export const pages = [
       faq: faq.bn,
     },
     en: {
-      title: 'Resize Photo 300×300 and Signature 300×80 for Online Forms | SizeRight',
+      title: 'Photo Resizer 300×300 & Signature Resize 300×80 Online Free | SizeRight',
       description:
-        'Make a 300×300 px photo (under 100 KB) and a 300×80 px signature (under 60 KB) for online applications. Free, and your photo is never uploaded.',
-      h1: 'Photo and signature for online forms, at the exact size',
+        'Free photo resizer for Bangladeshi online forms: make a 300×300 px photo (under 100 KB) and a 300×80 px signature (under 60 KB), or reduce photo size in KB. For Teletalk, BCS and GST; nothing is uploaded.',
+      h1: 'Photo and signature resizer for online forms',
       lead: 'Choose a size, add your photo, and download a file with the right pixels under the KB limit. Everything happens on your device; the photo is never uploaded.',
       sections: [
         {
@@ -330,10 +392,10 @@ export const pages = [
     presets: ['photo'],
     nextHref: '/signature-300x80/',
     bn: {
-      title: 'ছবি 300×300 পিক্সেল ও 100 KB-এর মধ্যে রিসাইজ করুন | SizeRight',
+      title: 'Photo Resizer 300×300, 100 KB JPG: ছবি রিসাইজ অনলাইন ফ্রি | SizeRight',
       description:
-        'পাসপোর্ট সাইজের ছবিকে ঠিক 300×300 পিক্সেল ও 100 KB-এর নিচে আনুন। বিনামূল্যে, কয়েক সেকেন্ডে, ছবি আপলোড ছাড়াই।',
-      h1: 'ছবি 300×300 পিক্সেল করুন (সর্বোচ্চ 100 KB)',
+        'ফ্রি অনলাইন photo resizer: ছবিকে ঠিক 300×300 পিক্সেল ও 100 KB-এর নিচে JPG করুন, টেলিটক, বিসিএস ও গুচ্ছ আবেদনের জন্য। কয়েক সেকেন্ডে, ছবি আপলোড ছাড়াই।',
+      h1: 'ছবি রিসাইজ: 300×300 পিক্সেল, সর্বোচ্চ 100 KB',
       lead: 'রঙিন ছবিকে ঠিক 300 × 300 পিক্সেল ও 100 KB-এর নিচে আনুন, অনলাইন আবেদনে আপলোডের জন্য প্রস্তুত।',
       sections: [
         { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
@@ -342,10 +404,10 @@ export const pages = [
       faq: faq.bn,
     },
     en: {
-      title: 'Resize Photo to 300×300 Pixels Under 100 KB | SizeRight',
+      title: 'Photo Resizer 300×300, 100 KB JPG Online Free | SizeRight',
       description:
-        'Make your photo exactly 300×300 pixels and under 100 KB for online application forms. Free, takes seconds, nothing is uploaded.',
-      h1: 'Resize a photo to 300×300 pixels (max 100 KB)',
+        'Resize a photo to exactly 300×300 pixels and under 100 KB JPG for Teletalk, BCS and other online forms. Free, takes seconds, nothing is uploaded.',
+      h1: 'Photo resizer: 300×300 pixels, max 100 KB',
       lead: 'Bring a colour photo to exactly 300 × 300 pixels and under 100 KB, ready to upload to an online application.',
       sections: [
         { h2: 'For a good photo', html: photoTips.en },
@@ -358,10 +420,10 @@ export const pages = [
     slug: 'signature-300x80',
     presets: ['signature'],
     bn: {
-      title: 'স্বাক্ষর 300×80 পিক্সেল ও 60 KB-এর মধ্যে রিসাইজ করুন | SizeRight',
+      title: 'Signature Resize 300×80, 60 KB: স্বাক্ষর রিসাইজ অনলাইন ফ্রি | SizeRight',
       description:
-        'কাগজে করা স্বাক্ষরের ছবিকে ঠিক 300×80 পিক্সেল ও 60 KB-এর নিচে আনুন। কাগজ সাদা করার সুবিধাসহ, বিনামূল্যে।',
-      h1: 'স্বাক্ষর 300×80 পিক্সেল করুন (সর্বোচ্চ 60 KB)',
+        'ফ্রি অনলাইন signature resizer: কাগজে করা স্বাক্ষরের ছবিকে ঠিক 300×80 পিক্সেল ও 60 KB-এর নিচে JPG করুন, কাগজ সাদা করার সুবিধাসহ। টেলিটক ও সরকারি চাকরির আবেদনের জন্য, ছবি আপলোড ছাড়াই।',
+      h1: 'স্বাক্ষর রিসাইজ: 300×80 পিক্সেল, সর্বোচ্চ 60 KB',
       lead: 'কাগজে করা স্বাক্ষরের ছবি তুলে ঠিক 300 × 80 পিক্সেল ও 60 KB-এর নিচে আনুন।',
       sections: [
         { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
@@ -370,10 +432,10 @@ export const pages = [
       faq: faq.bn,
     },
     en: {
-      title: 'Resize Signature to 300×80 Pixels Under 60 KB | SizeRight',
+      title: 'Signature Resize 300×80 Online Free, 60 KB JPG | SizeRight',
       description:
-        'Turn a photo of your signature into a 300×80 pixel file under 60 KB, with the paper cleaned to white. Free, nothing is uploaded.',
-      h1: 'Resize a signature to 300×80 pixels (max 60 KB)',
+        'Resize a photo of your signature to exactly 300×80 pixels and under 60 KB JPG, with the paper cleaned to white, for Teletalk and other online forms. Free, nothing is uploaded.',
+      h1: 'Signature resizer: 300×80 pixels, max 60 KB',
       lead: 'Photograph your signature on paper and bring it to exactly 300 × 80 pixels and under 60 KB.',
       sections: [
         { h2: 'For a clean signature', html: signatureTips.en },
@@ -386,10 +448,10 @@ export const pages = [
     slug: 'teletalk-photo-signature',
     presets: ['photo', 'signature', 'compress', 'custom'],
     bn: {
-      title: 'টেলিটক চাকরির আবেদনের ছবি 300×300 ও স্বাক্ষর 300×80 | SizeRight',
+      title: 'Teletalk Photo Resizer: ছবি 300×300 ও স্বাক্ষর 300×80 রিসাইজ | SizeRight',
       description:
-        'টেলিটকের অনলাইন চাকরির আবেদনের জন্য 300×300 পিক্সেলের ছবি (100 KB) ও 300×80 পিক্সেলের স্বাক্ষর (60 KB) বিনামূল্যে তৈরি করুন।',
-      h1: 'টেলিটক চাকরির আবেদনের ছবি ও স্বাক্ষর',
+        'টেলিটক photo ও signature resizer: টেলিটকের অনলাইন চাকরির আবেদনের জন্য 300×300 পিক্সেলের ছবি (100 KB) ও 300×80 পিক্সেলের স্বাক্ষর (60 KB) বিনামূল্যে তৈরি করুন। ছবি আপলোড হয় না।',
+      h1: 'টেলিটক চাকরির আবেদনের ছবি ও স্বাক্ষর রিসাইজ',
       lead: 'টেলিটকের মাধ্যমে নেওয়া অনলাইন চাকরির আবেদনে সাধারণত 300 × 300 পিক্সেলের রঙিন ছবি ও 300 × 80 পিক্সেলের স্বাক্ষর চাওয়া হয়। দুটিই এখানে তৈরি করুন।',
       sections: [
         {
@@ -403,10 +465,10 @@ export const pages = [
       faq: faq.bn,
     },
     en: {
-      title: 'Teletalk Job Application Photo 300×300 and Signature 300×80 | SizeRight',
+      title: 'Teletalk Photo Resizer: Photo 300×300 & Signature 300×80 | SizeRight',
       description:
         'Make the 300×300 px photo (100 KB) and 300×80 px signature (60 KB) usually asked for in Teletalk online job applications in Bangladesh. Free.',
-      h1: 'Photo and signature for Teletalk job applications',
+      h1: 'Teletalk photo and signature resizer',
       lead: 'Online job applications taken through Teletalk in Bangladesh usually ask for a 300 × 300 pixel colour photo and a 300 × 80 pixel signature. Make both here.',
       sections: [
         {
@@ -424,7 +486,7 @@ export const pages = [
     slug: 'bcs-photo-signature',
     presets: ['photo', 'signature', 'compress', 'custom'],
     bn: {
-      title: 'বিসিএস আবেদনের ছবি 300×300 (100 KB) ও স্বাক্ষর 300×80 (60 KB) | SizeRight',
+      title: 'BCS Photo Resize: বিসিএস আবেদনের ছবি 300×300 ও স্বাক্ষর 300×80 | SizeRight',
       description:
         'বিসিএস অনলাইন আবেদনের জন্য সর্বোচ্চ 300×300 পিক্সেল ও 100 KB-এর ছবি এবং 300×80 পিক্সেল ও 60 KB-এর স্বাক্ষর বিনামূল্যে তৈরি করুন। ছবি আপলোড হয় না।',
       h1: 'বিসিএস আবেদনের ছবি ও স্বাক্ষর',
@@ -445,7 +507,7 @@ export const pages = [
       faq: faq.bn,
     },
     en: {
-      title: 'BCS Application Photo 300×300 (100 KB) and Signature 300×80 (60 KB) | SizeRight',
+      title: 'BCS Photo Resize: Photo 300×300 (100 KB) & Signature 300×80 (60 KB) | SizeRight',
       description:
         'Make the photo (up to 300×300 px, 100 KB) and signature (up to 300×80 px, 60 KB) for a BCS online application in Bangladesh. Free, nothing is uploaded.',
       h1: 'Photo and signature for BCS applications',
@@ -1043,10 +1105,10 @@ export const pages = [
     slug: 'compress-image-kb',
     presets: ['compress', 'custom'],
     bn: {
-      title: 'ছবি KB-তে ছোট করুন: 20 KB, 50 KB, 100 KB | SizeRight',
+      title: 'Photo Resizer in KB: ছবির সাইজ KB-তে কমানো, 20 থেকে 200 KB | SizeRight',
       description:
-        'ছবির ফাইলের আকার 20 KB, 50 KB, 100 KB বা যেকোনো সীমার নিচে আনুন, যতটা সম্ভব পরিষ্কার রেখে। বিনামূল্যে, ছবি কোথাও আপলোড হয় না।',
-      h1: 'ছবি KB-তে ছোট করুন',
+        'ছবির সাইজ কমানো সহজে: ছবিকে 20 KB, 50 KB, 100 KB, 200 KB বা যেকোনো সীমার নিচে আনুন, যতটা সম্ভব পরিষ্কার রেখে। বিনামূল্যে, ছবি কোথাও আপলোড হয় না।',
+      h1: 'ছবির সাইজ KB-তে কমান',
       lead: 'সর্বোচ্চ KB লিখুন বা একটি বাটন বেছে নিন। ছবির মাপ যতটা সম্ভব একই রেখে ফাইল সীমার নিচে আনা হয়।',
       sections: [
         {
@@ -1063,10 +1125,10 @@ export const pages = [
       faq: faq.bn,
     },
     en: {
-      title: 'Compress a Photo to KB: 20 KB, 50 KB, 100 KB | SizeRight',
+      title: 'Photo Resizer in KB: Reduce Image Size to 20, 50, 100 KB | SizeRight',
       description:
-        'Bring a photo under 20 KB, 50 KB, 100 KB or any limit while keeping it as sharp as possible. Free, and your photo is never uploaded.',
-      h1: 'Compress a photo to KB',
+        'Reduce a photo’s file size to 20 KB, 50 KB, 100 KB, 200 KB or any limit while keeping it as sharp as possible. A free image size reducer; nothing is uploaded.',
+      h1: 'Reduce photo size in KB',
       lead: 'Type the maximum KB or pick a button. The file is brought under the limit while keeping the photo’s pixel size where it can.',
       sections: [
         {
@@ -1083,6 +1145,26 @@ export const pages = [
       faq: faq.en,
     },
   },
+  kbPage(20, [
+    { slug: 'buet-admission-photo-signature', bn: 'বুয়েট ভর্তি আবেদনের স্বাক্ষর (300 × 80 পিক্সেল, সর্বোচ্চ 20 KB)', en: 'BUET admission signature (300 × 80 pixels, max 20 KB)' },
+  ]),
+  kbPage(50, [
+    { slug: 'nu-admission-photo', bn: 'জাতীয় বিশ্ববিদ্যালয় অনার্স ভর্তির ছবি (120 × 150 পিক্সেল, সর্বোচ্চ 50 KB)', en: 'National University honours admission photo (120 × 150 pixels, max 50 KB)' },
+  ]),
+  kbPage(100, [
+    { slug: 'teletalk-photo-signature', bn: 'টেলিটকের চাকরির আবেদনের ছবি (300 × 300 পিক্সেল)', en: 'Teletalk job application photo (300 × 300 pixels)' },
+    { slug: 'bcs-photo-signature', bn: 'বিসিএস আবেদনের ছবি (300 × 300 পিক্সেল)', en: 'BCS application photo (300 × 300 pixels)' },
+    { slug: 'primary-teacher-photo-signature', bn: 'প্রাথমিক সহকারী শিক্ষক নিয়োগের ছবি', en: 'Primary assistant teacher application photo' },
+    { slug: 'ntrca-photo-signature', bn: 'এনটিআরসিএ শিক্ষক নিয়োগের ছবি', en: 'NTRCA teacher recruitment photo' },
+    { slug: 'police-photo-signature', bn: 'বাংলাদেশ পুলিশ নিয়োগের ছবি', en: 'Bangladesh Police recruitment photo' },
+    { slug: 'army-officer-cadet-photo', bn: 'সেনাবাহিনী অফিসার ক্যাডেট আবেদনের ছবি', en: 'Army officer cadet application photo' },
+    { slug: 'gst-admission-photo', bn: 'গুচ্ছ বিশ্ববিদ্যালয় ভর্তির ছবি (300 × 300, সাদা ব্যাকগ্রাউন্ড)', en: 'GST university admission photo (300 × 300, white background)' },
+    { slug: 'ru-admission-photo', bn: 'রাজশাহী বিশ্ববিদ্যালয় ভর্তির ছবি (300 × 400, সাদা ব্যাকগ্রাউন্ড)', en: 'Rajshahi University admission photo (300 × 400, white background)' },
+  ]),
+  kbPage(200, [
+    { slug: 'du-admission-photo', bn: 'ঢাকা বিশ্ববিদ্যালয় ভর্তির ছবি (30 থেকে 200 KB)', en: 'Dhaka University admission photo (30 to 200 KB)' },
+    { slug: 'cu-admission-photo-signature', bn: 'চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তির ছবি (300 × 300, সর্বোচ্চ 200 KB)', en: 'Chittagong University admission photo (300 × 300, max 200 KB)' },
+  ]),
   {
     slug: 'about',
     presets: [],

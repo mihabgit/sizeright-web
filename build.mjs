@@ -126,7 +126,7 @@ function toolHtml(page, lang) {
 ${tabs}
 <p class="spec" data-spec></p>
 <div class="compress" data-compress hidden>
-<label>${escapeHtml(t.compressKb)}<input type="number" inputmode="numeric" min="1" data-compress-kb value="100"></label>
+<label>${escapeHtml(t.compressKb)}<input type="number" inputmode="numeric" min="1" data-compress-kb value="${page.compressKb || 100}"></label>
 <div class="chips">${[20, 50, 100, 200, 500].map((kb) => `<button type="button" class="btn small" data-kb="${kb}">${kb} KB</button>`).join('')}</div>
 <p class="custom-hint">${escapeHtml(t.compressHint)}</p>
 </div>
@@ -215,9 +215,12 @@ function structuredData(page, lang, text) {
   return blocks.map((b) => `<script type="application/ld+json">${scriptJson(b)}</script>`).join('\n');
 }
 
+// People type “300x300”, not “300×300”, so titles and descriptions use a plain x between numbers.
+const searchText = (s) => s.replace(/(\d)×(\d)/g, '$1x$2');
+
 function renderPage(page, lang) {
   const t = strings[lang];
-  const text = page[lang];
+  const text = { ...page[lang], title: searchText(page[lang].title), description: searchText(page[lang].description) };
   const other = lang === 'bn' ? 'en' : 'bn';
   const fill = (html) => html.replace(/\{base\}/g, base(lang)).replace(/\{contact\}/g, contactHtml(lang));
 

@@ -25,6 +25,7 @@ There are no dependencies and no server code. `node build.mjs` writes the finish
 | `/ru-admission-photo/` | Rajshahi University admission (2025–26 report; same in 2021, 2022): photo 300 × 400 JPG, white background, max 100 KB, no signature |
 | `/nu-admission-photo/` | National University honours admission (2025–26 circular, guideline, applicant manual): photo 120 × 150 JPG, max 50 KB, no signature |
 | `/compress-image-kb/` | Compress to KB (keeps pixel size where it can), plus custom size |
+| `/resize-image-20kb/`, `-50kb/`, `-100kb/`, `-200kb/` | Compress to KB with that limit filled in (for searches like “resize image to 100kb”), listing the forms here that use it |
 | `/about/`, `/privacy/` | About and privacy policy |
 
 Every page also exists in English under `/en/`.
