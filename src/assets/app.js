@@ -27,6 +27,7 @@
   const MATTING_STALL_MS = 30_000; // no download progress for this long
   const MAX_SOURCE = 4096; // long side of the working copy
   const CLEAN_MAX = 2048; // long side used for signature clean-up
+  const PORTRAIT_TOP_TRIM = 0.1; // see resetView
   const MAX_ZOOM = 6;
   const MAX_CUSTOM_PX = 6000;
   const FIT_DELAY_MS = 180;
@@ -224,6 +225,12 @@
     view.zoom = 1;
     view.cx = base.width / 2;
     view.cy = base.height / 2;
+    if (preset.kind === 'photo') {
+      // In a tall portrait the face is near the top, so a centred frame cuts the head off. Start near
+      // the top instead, with only a little (PORTRAIT_TOP_TRIM) of the spare height left out above.
+      const frameH = Math.min(base.height, base.width / targetAspect());
+      view.cy = frameH / 2 + (base.height - frameH) * PORTRAIT_TOP_TRIM;
+    }
     el.zoom.value = '0';
   }
 

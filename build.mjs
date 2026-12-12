@@ -88,8 +88,14 @@ const VISITS_SCRIPT = `<script>
 })();
 </script>`;
 
+/** Play Store address with an install referrer, so Play Console can show which installs came from here. */
+function playLink(campaign) {
+  const referrer = `utm_source=sizerightbd&utm_medium=web&utm_campaign=${campaign}`;
+  return `${config.playUrl}&referrer=${encodeURIComponent(referrer)}`;
+}
+
 function contactHtml(lang) {
-  const link = `<a href="${escapeHtml(config.playUrl)}" rel="noopener">Google Play</a>`;
+  const link = `<a href="${escapeHtml(playLink('about'))}" rel="noopener">Google Play</a>`;
   const email = config.contactEmail
     ? `<a href="mailto:${escapeHtml(config.contactEmail)}">${escapeHtml(config.contactEmail)}</a>`
     : null;
@@ -175,6 +181,7 @@ ${tabs}
 <a class="btn primary" data-download download>${escapeHtml(t.download)}</a>
 <a class="btn" data-next hidden></a>
 </div>
+<p class="app-hint">${escapeHtml(t.appHint)} <a href="${escapeHtml(playLink('download'))}" target="_blank" rel="noopener">${escapeHtml(t.appHintLink)}</a></p>
 <p class="download-note">${escapeHtml(t.downloadNote)}</p>
 </div>
 </div>
@@ -244,7 +251,7 @@ function renderPage(page, lang) {
       text.faq.map((f) => `<details><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`).join('\n')
     : '';
   const appLink = page.presets.length
-    ? `<aside class="app-link"><p>${escapeHtml(t.appText)}</p><a class="btn small" href="${escapeHtml(config.playUrl)}" rel="noopener">${escapeHtml(t.appButton)}</a></aside>`
+    ? `<aside class="app-link"><p>${escapeHtml(t.appText)}</p><a class="btn small" href="${escapeHtml(playLink('page'))}" rel="noopener">${escapeHtml(t.appButton)}</a></aside>`
     : '';
 
   return `<!doctype html>

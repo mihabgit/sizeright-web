@@ -689,6 +689,11 @@ input:focus-visible {
   flex: 1 1 200px;
 }
 
+.app-hint {
+  margin: 0;
+  font-size: 15px;
+}
+
 .download-note {
   margin: 0;
   font-size: 14px;

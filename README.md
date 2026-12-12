@@ -21,7 +21,7 @@ There are no dependencies and no server code. `node build.mjs` writes the finish
 | `/gst-admission-photo/` | GST university admission (2025–26 notice): photo 300 × 300 JPG, white background, max 100 KB, no signature |
 | `/du-admission-photo/` | Dhaka University admission (2025–26): photo 460–480 × 600–620 px, 30–200 KB; made at 470 × 610, padded up to 30 KB if needed |
 | `/cu-admission-photo-signature/` | Chittagong University admission (2025–26 guide): photo 300 × 300 up to 200 KB, signature 300 × 80 up to 150 KB |
-| `/buet-admission-photo-signature/` | BUET admission (2025–26 prospectus): photo 300 × 350 up to 75 KB, signature 300 × 80 up to 20 KB, white background |
+| `/buet-admission-photo-signature/` | BUET admission (2026–27 circular, from news reports): photo 350 × 450 up to 100 KB, signature 300 × 80 up to 20 KB, white background |
 | `/ru-admission-photo/` | Rajshahi University admission (2025–26 report; same in 2021, 2022): photo 300 × 400 JPG, white background, max 100 KB, no signature |
 | `/nu-admission-photo/` | National University honours admission (2025–26 circular, guideline, applicant manual): photo 120 × 150 JPG, max 50 KB, no signature |
 | `/compress-image-kb/` | Compress to KB (keeps pixel size where it can), plus custom size |
@@ -139,6 +139,12 @@ After it is live on its final address, add the site to Google Search Console and
 Add an entry to `pages` in `src/content.mjs`, and a preset in `presets` if the size is new. Only use
 sizes checked against that form's own instructions, and keep the note telling people to check their
 notice. Then add a card for it in `sizeCards` so other pages link to it.
+
+## Google Play links
+
+Every link to the app carries a Play install referrer (`playLink()` in `build.mjs`), so Play Console's
+acquisition reports can show installs from this site: source `sizerightbd`, campaign `download` (under
+the download button), `page` (the box at the end of each tool page) or `about`.
 
 ## Visit counter
 

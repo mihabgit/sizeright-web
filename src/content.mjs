@@ -10,9 +10,10 @@ export const presets = {
   // standard sizes, but larger file limits, which allow a sharper file.
   cuPhoto: { id: 'cuPhoto', kind: 'photo', width: 300, height: 300, maxKb: 200, fileStem: 'cu-photo-300x300' },
   cuSignature: { id: 'cuSignature', kind: 'signature', width: 300, height: 80, maxKb: 150, fileStem: 'cu-signature-300x80' },
-  // BUET undergraduate admission (2025-26 prospectus): photo about 300x350 px, max 75 KB;
-  // signature about 300x80 px, max 20 KB; JPG; white background for both.
-  buetPhoto: { id: 'buetPhoto', kind: 'photo', width: 300, height: 350, maxKb: 75, fileStem: 'buet-photo-300x350' },
+  // BUET undergraduate admission (2026-27 circular, as reported by students.bd and bdgovtguide.com):
+  // photo 350x450 px, max 100 KB (2025-26 was 300x350, 75 KB); signature 300x80 px, max 20 KB; JPG;
+  // white background for both.
+  buetPhoto: { id: 'buetPhoto', kind: 'photo', width: 350, height: 450, maxKb: 100, fileStem: 'buet-photo-350x450' },
   buetSignature: { id: 'buetSignature', kind: 'signature', width: 300, height: 80, maxKb: 20, fileStem: 'buet-signature-300x80' },
   // Rajshahi University admission: 300x400 px colour JPG, max 100 KB (2021, 2022 and 2025-26 reports).
   ruPhoto: { id: 'ruPhoto', kind: 'photo', width: 300, height: 400, maxKb: 100, fileStem: 'ru-photo-300x400' },
@@ -64,6 +65,8 @@ export const strings = {
     faqTitle: 'সাধারণ প্রশ্ন',
     appText: 'অ্যান্ড্রয়েড ফোনে ইন্টারনেট ছাড়াই ব্যবহার করতে চান? SizeRight অ্যাপ সম্পূর্ণ অফলাইনে কাজ করে।',
     appButton: 'Google Play-তে দেখুন',
+    appHint: 'আবার লাগবে? ইন্টারনেট ছাড়াই ব্যবহার করুন:',
+    appHintLink: 'SizeRight অ্যান্ড্রয়েড অ্যাপ নিন',
     footAbout: 'আমাদের সম্পর্কে',
     footPrivacy: 'গোপনীয়তা নীতি',
     footNote: 'SizeRight একটি স্বাধীন টুল। কোনো সরকারি প্রতিষ্ঠান বা আবেদন পোর্টালের সঙ্গে এর সম্পর্ক নেই।',
@@ -125,6 +128,8 @@ export const strings = {
     faqTitle: 'Common questions',
     appText: 'Want it offline on an Android phone? The SizeRight app works with no internet at all.',
     appButton: 'See it on Google Play',
+    appHint: 'Need this again? Use it offline:',
+    appHintLink: 'get the SizeRight Android app',
     footAbout: 'About',
     footPrivacy: 'Privacy policy',
     footNote: 'SizeRight is an independent tool. It is not connected to any government body or application portal.',
@@ -211,7 +216,7 @@ const sizeCards = {
 <li><a href="{base}/gst-admission-photo/"><strong>গুচ্ছ বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 300 × 300 · সাদা ব্যাকগ্রাউন্ড · 100 KB</span></a></li>
 <li><a href="{base}/du-admission-photo/"><strong>ঢাকা বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 470 × 610 · 30–200 KB</span></a></li>
 <li><a href="{base}/cu-admission-photo-signature/"><strong>চট্টগ্রাম বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 300 × 300 · 200 KB · স্বাক্ষর 300 × 80 · 150 KB</span></a></li>
-<li><a href="{base}/buet-admission-photo-signature/"><strong>বুয়েট ভর্তি</strong><span>ছবি 300 × 350 · 75 KB · স্বাক্ষর 300 × 80 · 20 KB</span></a></li>
+<li><a href="{base}/buet-admission-photo-signature/"><strong>বুয়েট ভর্তি</strong><span>ছবি 350 × 450 · 100 KB · স্বাক্ষর 300 × 80 · 20 KB</span></a></li>
 <li><a href="{base}/ru-admission-photo/"><strong>রাজশাহী বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 300 × 400 · সাদা ব্যাকগ্রাউন্ড · 100 KB</span></a></li>
 <li><a href="{base}/nu-admission-photo/"><strong>জাতীয় বিশ্ববিদ্যালয় ভর্তি</strong><span>ছবি 120 × 150 · সর্বোচ্চ 50 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>KB-তে ছোট করুন</strong><span>20, 50, 100 KB বা যেকোনো সীমা</span></a></li>
@@ -229,7 +234,7 @@ const sizeCards = {
 <li><a href="{base}/gst-admission-photo/"><strong>GST university admission</strong><span>Photo 300 × 300 · white background · 100 KB</span></a></li>
 <li><a href="{base}/du-admission-photo/"><strong>Dhaka University admission</strong><span>Photo 470 × 610 · 30–200 KB</span></a></li>
 <li><a href="{base}/cu-admission-photo-signature/"><strong>Chittagong University admission</strong><span>Photo 300 × 300 · 200 KB · signature 300 × 80 · 150 KB</span></a></li>
-<li><a href="{base}/buet-admission-photo-signature/"><strong>BUET admission</strong><span>Photo 300 × 350 · 75 KB · signature 300 × 80 · 20 KB</span></a></li>
+<li><a href="{base}/buet-admission-photo-signature/"><strong>BUET admission</strong><span>Photo 350 × 450 · 100 KB · signature 300 × 80 · 20 KB</span></a></li>
 <li><a href="{base}/ru-admission-photo/"><strong>Rajshahi University admission</strong><span>Photo 300 × 400 · white background · 100 KB</span></a></li>
 <li><a href="{base}/nu-admission-photo/"><strong>National University admission</strong><span>Photo 120 × 150 · max 50 KB</span></a></li>
 <li><a href="{base}/compress-image-kb/"><strong>Compress to KB</strong><span>20, 50, 100 KB or any limit</span></a></li>
@@ -591,7 +596,7 @@ export const pages = [
 <li>আবেদন করা হয় টেলিটকের এনটিআরসিএ পোর্টালে (ngi.teletalk.com.bd)।</li>
 <li>ফাইলের সর্বোচ্চ আকার (KB) বিজ্ঞপ্তিভেদে আলাদা হতে পারে। এই টুল ফাইলগুলো টেলিটকের সাধারণ সীমা, অর্থাৎ ছবি 100 KB ও স্বাক্ষর 60 KB-এর নিচে রাখে।</li>
 </ul>
-<p class="note">আবেদনের আগে <a href="https://www.ntrca.gov.bd" rel="noopener">ntrca.gov.bd</a>-এ বর্তমান গণবিজ্ঞপ্তির নির্দেশনা মিলিয়ে নিন। অন্য মাপ চাওয়া হলে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+<p class="note">আবেদনের আগে <a href="https://ntrca.gov.bd" rel="noopener">ntrca.gov.bd</a>-এ বর্তমান গণবিজ্ঞপ্তির নির্দেশনা মিলিয়ে নিন। অন্য মাপ চাওয়া হলে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
         },
         { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
         { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
@@ -612,7 +617,7 @@ export const pages = [
 <li>Applications go through NTRCA’s Teletalk portal (ngi.teletalk.com.bd).</li>
 <li>The maximum file size (KB) can vary between circulars. This tool keeps the files under Teletalk’s usual limits: 100 KB for the photo and 60 KB for the signature.</li>
 </ul>
-<p class="note">Check the current circular’s instructions on <a href="https://www.ntrca.gov.bd" rel="noopener">ntrca.gov.bd</a> before applying. If it asks for a different size, use “Custom size” above.</p>`,
+<p class="note">Check the current circular’s instructions on <a href="https://ntrca.gov.bd" rel="noopener">ntrca.gov.bd</a> before applying. If it asks for a different size, use “Custom size” above.</p>`,
         },
         { h2: 'For a good photo', html: photoTips.en },
         { h2: 'For a clean signature', html: signatureTips.en },
@@ -936,18 +941,18 @@ export const pages = [
     slug: 'buet-admission-photo-signature',
     presets: ['buetPhoto', 'buetSignature', 'compress', 'custom'],
     bn: {
-      title: 'বুয়েট ভর্তি আবেদনের ছবি 300×350 (75 KB) ও স্বাক্ষর 300×80 (20 KB) | SizeRight',
+      title: 'বুয়েট ভর্তি আবেদনের ছবি 350×450 (100 KB) ও স্বাক্ষর 300×80 (20 KB) | SizeRight',
       description:
-        'বুয়েটের স্নাতক ভর্তি পরীক্ষার অনলাইন আবেদনের জন্য সাদা ব্যাকগ্রাউন্ডের 300×350 পিক্সেল ও 75 KB পর্যন্ত ছবি এবং 300×80 পিক্সেল ও 20 KB পর্যন্ত স্বাক্ষর বিনামূল্যে তৈরি করুন।',
+        'বুয়েটের স্নাতক ভর্তি পরীক্ষার অনলাইন আবেদনের জন্য সাদা ব্যাকগ্রাউন্ডের 350×450 পিক্সেল ও 100 KB পর্যন্ত ছবি এবং 300×80 পিক্সেল ও 20 KB পর্যন্ত স্বাক্ষর বিনামূল্যে তৈরি করুন।',
       h1: 'বুয়েট ভর্তি আবেদনের ছবি ও স্বাক্ষর',
-      lead: 'বুয়েটের ভর্তি আবেদনে আনুমানিক 300 × 350 পিক্সেল ও সর্বোচ্চ 75 KB-এর রঙিন ছবি এবং আনুমানিক 300 × 80 পিক্সেল ও সর্বোচ্চ 20 KB-এর স্বাক্ষর লাগে, দুটিই সাদা ব্যাকগ্রাউন্ডে ও JPG ফরম্যাটে।',
+      lead: 'বুয়েটের ভর্তি আবেদনে 350 × 450 পিক্সেল ও সর্বোচ্চ 100 KB-এর রঙিন ছবি এবং 300 × 80 পিক্সেল ও সর্বোচ্চ 20 KB-এর স্বাক্ষর লাগে, দুটিই সাদা ব্যাকগ্রাউন্ডে ও JPG ফরম্যাটে।',
       sections: [
         {
           h2: 'বুয়েটের নিয়ম',
           html: `<table class="size-table">
 <thead><tr><th>ফাইল</th><th>মাপ</th><th>সর্বোচ্চ আকার</th></tr></thead>
 <tbody>
-<tr><td>রঙিন ছবি</td><td>300 × 350 px</td><td>75 KB</td></tr>
+<tr><td>রঙিন ছবি</td><td>350 × 450 px</td><td>100 KB</td></tr>
 <tr><td>স্বাক্ষর</td><td>300 × 80 px</td><td>20 KB</td></tr>
 </tbody></table>
 <ul>
@@ -955,7 +960,7 @@ export const pages = [
 <li>ছবির ওপর কোনো লেখা বা সত্যায়ন করা যাবে না। অস্পষ্ট বা বিকৃত ছবি ও স্বাক্ষর গ্রহণযোগ্য নয়; ভর্তি পরীক্ষার হলে এগুলো মিলিয়ে দেখা হয়।</li>
 <li>স্বাক্ষরের সীমা মাত্র 20 KB। এই টুল সীমার মধ্যে সবচেয়ে ভালো মান খুঁজে নেয়।</li>
 </ul>
-<p class="note">এই মাপ বুয়েটের ২০২৫-২০২৬ শিক্ষাবর্ষের “Guidelines for Admission to Undergraduate Program” থেকে নেওয়া। ২০২৬-২৭ শিক্ষাবর্ষের আবেদনের আগে www.buet.ac.bd-এ বর্তমান নির্দেশিকা মিলিয়ে নিন। মাপ বদলালে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+<p class="note">এই মাপ বুয়েটের ২০২৬-২৭ শিক্ষাবর্ষের ভর্তি বিজ্ঞপ্তি নিয়ে প্রকাশিত প্রতিবেদন থেকে নেওয়া (আবেদন ১ ডিসেম্বর ২০২৬ থেকে ৭ জানুয়ারি ২০২৭)। আগের বছর ছবির মাপ ছিল 300 × 350 পিক্সেল, 75 KB। আবেদনের আগে www.buet.ac.bd-এ বর্তমান নির্দেশিকা মিলিয়ে নিন। মাপ আলাদা হলে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
         },
         { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
         { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
@@ -963,18 +968,18 @@ export const pages = [
       faq: faq.bn,
     },
     en: {
-      title: 'BUET Admission Photo 300×350 (75 KB) and Signature 300×80 (20 KB) | SizeRight',
+      title: 'BUET Admission Photo 350×450 (100 KB) and Signature 300×80 (20 KB) | SizeRight',
       description:
-        'Make the 300×350 px photo (up to 75 KB) and 300×80 px signature (up to 20 KB), both on a white background, for the BUET undergraduate admission application. Free.',
+        'Make the 350×450 px photo (up to 100 KB) and 300×80 px signature (up to 20 KB), both on a white background, for the BUET undergraduate admission application. Free.',
       h1: 'Photo and signature for BUET admission applications',
-      lead: 'BUET admission applications need a colour photo of about 300 × 350 pixels, up to 75 KB, and a signature of about 300 × 80 pixels, up to 20 KB, both JPG on a white background.',
+      lead: 'BUET admission applications need a colour photo of 350 × 450 pixels, up to 100 KB, and a signature of 300 × 80 pixels, up to 20 KB, both JPG on a white background.',
       sections: [
         {
           h2: 'BUET’s rules',
           html: `<table class="size-table">
 <thead><tr><th>File</th><th>Size</th><th>Max file size</th></tr></thead>
 <tbody>
-<tr><td>Colour photo</td><td>300 × 350 px</td><td>75 KB</td></tr>
+<tr><td>Colour photo</td><td>350 × 450 px</td><td>100 KB</td></tr>
 <tr><td>Signature</td><td>300 × 80 px</td><td>20 KB</td></tr>
 </tbody></table>
 <ul>
@@ -982,7 +987,7 @@ export const pages = [
 <li>Nothing may be written or attested on the photo. Blurred or distorted photos and signatures are not accepted; they are checked against you in the exam hall.</li>
 <li>The signature limit is only 20 KB. The tool finds the best quality that fits.</li>
 </ul>
-<p class="note">These sizes come from BUET’s “Guidelines for Admission to Undergraduate Program” for the 2025–2026 session. Before applying for 2026–27, check the current guidelines on www.buet.ac.bd. If the size has changed, use “Custom size” above.</p>`,
+<p class="note">These sizes come from reports of BUET’s 2026–27 admission circular (applications 1 December 2026 to 7 January 2027). Last year’s photo size was 300 × 350 pixels, 75 KB. Check the current guidelines on www.buet.ac.bd before applying. If the size is different, use “Custom size” above.</p>`,
         },
         { h2: 'For a good photo', html: photoTips.en },
         { h2: 'For a clean signature', html: signatureTips.en },
