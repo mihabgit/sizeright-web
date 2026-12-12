@@ -20,7 +20,7 @@ There are no dependencies and no server code. `node build.mjs` writes the finish
 | `/army-officer-cadet-photo/` | Army officer cadet (join.army.mil.bd): photo 300 × 300, under 100 KB, no signature |
 | `/gst-admission-photo/` | GST university admission (2025–26 notice): photo 300 × 300 JPG, white background, max 100 KB, no signature |
 | `/du-admission-photo/` | Dhaka University admission (2025–26): photo 460–480 × 600–620 px, 30–200 KB; made at 470 × 610, padded up to 30 KB if needed |
-| `/cu-admission-photo-signature/` | Chittagong University admission (2025–26 guide): photo 300 × 300 up to 200 KB, signature 300 × 80 up to 150 KB |
+| `/cu-admission-photo-signature/` | Chittagong University admission (2026–27 Photo Guidelines on admission.cu.ac.bd): photo exactly 500 × 500 up to 200 KB, signature 300 × 80 up to 150 KB |
 | `/buet-admission-photo-signature/` | BUET admission (2026–27 circular, from news reports): photo 350 × 450 up to 100 KB, signature 300 × 80 up to 20 KB, white background |
 | `/ru-admission-photo/` | Rajshahi University admission (2025–26 report; same in 2021, 2022): photo 300 × 400 JPG, white background, max 100 KB, no signature |
 | `/nu-admission-photo/` | National University honours admission (2025–26 circular, guideline, applicant manual): photo 120 × 150 JPG, max 50 KB, no signature |
