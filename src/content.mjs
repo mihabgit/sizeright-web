@@ -11,7 +11,7 @@ export const presets = {
   // signature 300x80 px, max 150 KB. Uploads are checked automatically.
   cuPhoto: { id: 'cuPhoto', kind: 'photo', width: 500, height: 500, maxKb: 200, fileStem: 'cu-photo-500x500' },
   cuSignature: { id: 'cuSignature', kind: 'signature', width: 300, height: 80, maxKb: 150, fileStem: 'cu-signature-300x80' },
-  // BUET undergraduate admission (2026-27 circular, as reported by students.bd and bdgovtguide.com):
+  // BUET undergraduate admission (official 2026-27 guidelines PDF linked from buet.ac.bd, p. 4):
   // photo 350x450 px, max 100 KB (2025-26 was 300x350, 75 KB); signature 300x80 px, max 20 KB; JPG;
   // white background for both.
   buetPhoto: { id: 'buetPhoto', kind: 'photo', width: 350, height: 450, maxKb: 100, fileStem: 'buet-photo-350x450' },
@@ -962,7 +962,7 @@ export const pages = [
     slug: 'buet-admission-photo-signature',
     presets: ['buetPhoto', 'buetSignature', 'compress', 'custom'],
     bn: {
-      title: 'বুয়েট ভর্তি আবেদনের ছবি 350×450 (100 KB) ও স্বাক্ষর 300×80 (20 KB) | SizeRight',
+      title: 'বুয়েট ভর্তি ২০২৬-২৭ আবেদনের ছবি 350×450 (100 KB) ও স্বাক্ষর 300×80 (20 KB) | SizeRight',
       description:
         'বুয়েটের স্নাতক ভর্তি পরীক্ষার অনলাইন আবেদনের জন্য সাদা ব্যাকগ্রাউন্ডের 350×450 পিক্সেল ও 100 KB পর্যন্ত ছবি এবং 300×80 পিক্সেল ও 20 KB পর্যন্ত স্বাক্ষর বিনামূল্যে তৈরি করুন।',
       h1: 'বুয়েট ভর্তি আবেদনের ছবি ও স্বাক্ষর',
@@ -981,7 +981,7 @@ export const pages = [
 <li>ছবির ওপর কোনো লেখা বা সত্যায়ন করা যাবে না। অস্পষ্ট বা বিকৃত ছবি ও স্বাক্ষর গ্রহণযোগ্য নয়; ভর্তি পরীক্ষার হলে এগুলো মিলিয়ে দেখা হয়।</li>
 <li>স্বাক্ষরের সীমা মাত্র 20 KB। এই টুল সীমার মধ্যে সবচেয়ে ভালো মান খুঁজে নেয়।</li>
 </ul>
-<p class="note">এই মাপ বুয়েটের ২০২৬-২৭ শিক্ষাবর্ষের ভর্তি বিজ্ঞপ্তি নিয়ে প্রকাশিত প্রতিবেদন থেকে নেওয়া (আবেদন ১ ডিসেম্বর ২০২৬ থেকে ৭ জানুয়ারি ২০২৭)। আগের বছর ছবির মাপ ছিল 300 × 350 পিক্সেল, 75 KB। আবেদনের আগে www.buet.ac.bd-এ বর্তমান নির্দেশিকা মিলিয়ে নিন। মাপ আলাদা হলে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
+<p class="note">এই মাপ বুয়েটের ওয়েবসাইটে দেওয়া ২০২৬-২৭ শিক্ষাবর্ষের <a href="https://ugadmission.buet.ac.bd" rel="noopener">ভর্তি-নির্দেশিকা</a> থেকে নেওয়া (আবেদন ১ ডিসেম্বর ২০২৬ থেকে ৭ জানুয়ারি ২০২৭)। আগের বছর ছবির মাপ ছিল 300 × 350 পিক্সেল, 75 KB। আবেদনের আগে www.buet.ac.bd-এ বর্তমান নির্দেশিকা মিলিয়ে নিন। মাপ আলাদা হলে ওপরে “নিজের মাপ” ব্যবহার করুন।</p>`,
         },
         { h2: 'ভালো ছবির জন্য', html: photoTips.bn },
         { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
@@ -989,7 +989,7 @@ export const pages = [
       faq: faq.bn,
     },
     en: {
-      title: 'BUET Admission Photo 350×450 (100 KB) and Signature 300×80 (20 KB) | SizeRight',
+      title: 'BUET Admission 2026-27 Photo 350×450 (100 KB) and Signature 300×80 (20 KB) | SizeRight',
       description:
         'Make the 350×450 px photo (up to 100 KB) and 300×80 px signature (up to 20 KB), both on a white background, for the BUET undergraduate admission application. Free.',
       h1: 'Photo and signature for BUET admission applications',
@@ -1008,7 +1008,7 @@ export const pages = [
 <li>Nothing may be written or attested on the photo. Blurred or distorted photos and signatures are not accepted; they are checked against you in the exam hall.</li>
 <li>The signature limit is only 20 KB. The tool finds the best quality that fits.</li>
 </ul>
-<p class="note">These sizes come from reports of BUET’s 2026–27 admission circular (applications 1 December 2026 to 7 January 2027). Last year’s photo size was 300 × 350 pixels, 75 KB. Check the current guidelines on www.buet.ac.bd before applying. If the size is different, use “Custom size” above.</p>`,
+<p class="note">These sizes come from the official 2026–27 <a href="https://ugadmission.buet.ac.bd" rel="noopener">admission guidelines</a> on BUET’s website (applications 1 December 2026 to 7 January 2027). Last year’s photo size was 300 × 350 pixels, 75 KB. Check the current guidelines on www.buet.ac.bd before applying. If the size is different, use “Custom size” above.</p>`,
         },
         { h2: 'For a good photo', html: photoTips.en },
         { h2: 'For a clean signature', html: signatureTips.en },
