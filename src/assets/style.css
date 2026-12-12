@@ -241,6 +241,16 @@ main li {
   white-space: nowrap;
 }
 
+.frames {
+  margin: 18px 0;
+}
+
+.frames svg {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+}
+
 .cards {
   display: grid;
   gap: 10px;

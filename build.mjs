@@ -112,7 +112,8 @@ function contactHtml(lang) {
 function toolHtml(page, lang) {
   const t = strings[lang];
   const list = page.presets.map((id) => {
-    const preset = { ...presets[id], label: t.presetLabels[id] };
+    // A page can rename its own tabs, such as “60 KB” and “20 KB” on the signature page.
+    const preset = { ...presets[id], label: page.tabLabels?.[lang]?.[id] ?? t.presetLabels[id] };
     if (presets[id].kind === 'photo') {
       // After the photo, offer the signature: on this page if it has a signature tab, otherwise on
       // its own page. Forms that take no signature (nextHref left out) get no such link.

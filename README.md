@@ -11,7 +11,7 @@ There are no dependencies and no server code. `node build.mjs` writes the finish
 | --- | --- |
 | `/` | Home, with photo, signature and custom size in one tool |
 | `/photo-300x300/` | Photo, 300 × 300 px, max 100 KB |
-| `/signature-300x80/` | Signature, 300 × 80 px, max 60 KB |
+| `/signature-300x80/` | Signature, 300 × 80 px, with 60 KB and 20 KB tabs and custom size; answers the searches seen in Search Console |
 | `/teletalk-photo-signature/` | Both sizes, for Teletalk job applications |
 | `/bcs-photo-signature/` | BCS (PSC): photo ≤ 300 × 300, 100 KB; signature ≤ 300 × 80, 60 KB |
 | `/primary-teacher-photo-signature/` | Primary assistant teacher (DPE): photo 300 × 300, signature 300 × 80 |

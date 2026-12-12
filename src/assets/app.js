@@ -359,13 +359,13 @@
   }
 
   function cleanIsOn() {
-    return preset.kind === 'signature' && el.clean.checked;
+    return isPaper(preset) && el.clean.checked;
   }
 
   // ---------- white background for photos (a port of the app's EdgeRefine) ----------
 
   function whiteIsOn() {
-    return preset.kind !== 'signature' && el.white.checked;
+    return !isPaper(preset) && el.white.checked;
   }
 
   let worker = null;
@@ -1089,6 +1089,11 @@
     return `${p.width} × ${p.height} px · ${T.max} ${p.maxKb} KB · JPG`;
   }
 
+  /** A signature on paper: offers “Clean paper” instead of “White background”. */
+  function isPaper(p) {
+    return p.kind === 'signature' || Boolean(p.paper);
+  }
+
   function selectPreset(id) {
     const found = PRESETS.find((p) => p.id === id);
     if (!found) return;
@@ -1104,8 +1109,8 @@
     el.formats.hidden = preset.kind !== 'compress' && preset.kind !== 'custom';
     markShapes();
     markFormats();
-    el.cleanWrap.hidden = preset.kind !== 'signature';
-    el.whiteWrap.hidden = preset.kind === 'signature';
+    el.cleanWrap.hidden = !isPaper(preset);
+    el.whiteWrap.hidden = isPaper(preset);
 
     // "Next: signature" either switches tab on this page or links to the signature page.
     const next = preset.next;

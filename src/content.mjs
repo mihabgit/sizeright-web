@@ -5,6 +5,7 @@
 export const presets = {
   photo: { id: 'photo', kind: 'photo', width: 300, height: 300, maxKb: 100, fileStem: 'photo-300x300' },
   signature: { id: 'signature', kind: 'signature', width: 300, height: 80, maxKb: 60, fileStem: 'signature-300x80' },
+  signature20: { id: 'signature20', kind: 'signature', width: 300, height: 80, maxKb: 20, fileStem: 'signature-300x80-20kb' },
   compress: { id: 'compress', kind: 'compress' },
   // Chittagong University admission, from the 2026-27 "Photo Guidelines" and "Application Process"
   // pages on admission.cu.ac.bd: photo exactly 500x500 px, max 200 KB (2025-26 was 300x300);
@@ -25,6 +26,8 @@ export const presets = {
   // 30-200 KB. 470 x 610 sits inside both years' ranges.
   duPhoto: { id: 'duPhoto', kind: 'photo', width: 470, height: 610, maxKb: 200, minKb: 30, fileStem: 'du-photo-470x610' },
   custom: { id: 'custom', kind: 'custom' },
+  // Custom size for a signature, such as 300x120: “Clean paper” works here too.
+  customSignature: { id: 'customSignature', kind: 'custom', paper: true },
 };
 
 export const strings = {
@@ -288,6 +291,39 @@ const signatureTips = {
 </ul>`,
 };
 
+/** Two 300x80 frames for the signature page: one filled well, one with the signature far too small. */
+const signatureFrames = (good, bad) => {
+  const ink = 'M18 56C30 20 44 12 46 26S28 66 40 62 62 30 70 34 60 58 72 56 88 34 96 38 90 58 102 56 118 36 126 38 120 58 132 56 152 30 162 34 154 58 168 56 190 34 200 38 196 56 212 54 240 40 262 44M30 70C100 62 190 62 272 60';
+  const frame = (y, label, art) =>
+    `<rect x="1" y="${y}" width="300" height="80" rx="4" fill="#fff" stroke="#8a97a3" stroke-width="1.5"/>${art}<text x="1" y="${y + 100}" font-size="14" fill="currentColor">${label}</text>`;
+  const path = (t) => `<path d="${ink}" transform="${t}" fill="none" stroke="#1c2a5e" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
+  return `<figure class="frames"><svg viewBox="0 0 302 222" role="img" aria-label="${good}; ${bad}">${frame(1, `✓ ${good}`, path('translate(6 1)'))}${frame(116, `✗ ${bad}`, path('translate(112 142) scale(.28)'))}</svg></figure>`;
+};
+
+/** Which forms on this site ask for a 300x80 signature, and the limit each one gives. */
+const signatureForms = {
+  bn: `<table class="size-table">
+<thead><tr><th>আবেদন</th><th>মাপ</th><th>সর্বোচ্চ</th></tr></thead>
+<tbody>
+<tr><td><a href="{base}/teletalk-photo-signature/">টেলিটক চাকরি</a></td><td>300 × 80</td><td>60 KB</td></tr>
+<tr><td><a href="{base}/bcs-photo-signature/">বিসিএস</a></td><td>300 × 80</td><td>60 KB</td></tr>
+<tr><td><a href="{base}/buet-admission-photo-signature/">বুয়েট ভর্তি</a></td><td>300 × 80</td><td>20 KB</td></tr>
+<tr><td><a href="{base}/cu-admission-photo-signature/">চবি ভর্তি</a></td><td>300 × 80</td><td>150 KB</td></tr>
+</tbody></table>
+<p><a href="{base}/primary-teacher-photo-signature/">প্রাথমিক শিক্ষক</a>, <a href="{base}/ntrca-photo-signature/">এনটিআরসিএ</a> ও <a href="{base}/police-photo-signature/">পুলিশ</a> নিয়োগেও 300 × 80 পিক্সেলের স্বাক্ষর লাগে, তবে বিজ্ঞপ্তিতে KB সীমা সব সময় লেখা থাকে না; 60 KB-এর নিচে রাখুন।</p>
+<p class="note">নিয়ম বছর বছর বদলাতে পারে। আবেদনের আগে নিজের বিজ্ঞপ্তি মিলিয়ে নিন।</p>`,
+  en: `<table class="size-table">
+<thead><tr><th>Form</th><th>Size</th><th>Max</th></tr></thead>
+<tbody>
+<tr><td><a href="{base}/teletalk-photo-signature/">Teletalk jobs</a></td><td>300 × 80</td><td>60 KB</td></tr>
+<tr><td><a href="{base}/bcs-photo-signature/">BCS</a></td><td>300 × 80</td><td>60 KB</td></tr>
+<tr><td><a href="{base}/buet-admission-photo-signature/">BUET admission</a></td><td>300 × 80</td><td>20 KB</td></tr>
+<tr><td><a href="{base}/cu-admission-photo-signature/">CU admission</a></td><td>300 × 80</td><td>150 KB</td></tr>
+</tbody></table>
+<p>The <a href="{base}/primary-teacher-photo-signature/">primary teacher</a>, <a href="{base}/ntrca-photo-signature/">NTRCA</a> and <a href="{base}/police-photo-signature/">police</a> applications also take a 300 × 80 pixel signature, but their circulars don’t always give a KB limit; stay under 60 KB.</p>
+<p class="note">Rules can change from year to year. Check your own notice before applying.</p>`,
+};
+
 /**
  * A page for one KB limit, for searches like “resize image to 100kb”. The tool opens on “Compress to
  * KB” with that limit filled in. `uses` lists forms on this site that ask for that limit.
@@ -424,30 +460,110 @@ export const pages = [
   },
   {
     slug: 'signature-300x80',
-    presets: ['signature'],
+    presets: ['signature', 'signature20', 'customSignature'],
+    tabLabels: {
+      bn: { signature: '60 KB', signature20: '20 KB', customSignature: 'নিজের মাপ' },
+      en: { signature: '60 KB', signature20: '20 KB', customSignature: 'Custom size' },
+    },
     bn: {
-      title: 'Signature Resize 300×80, 60 KB: স্বাক্ষর রিসাইজ অনলাইন ফ্রি | SizeRight',
+      title: 'Signature Resize 300×80 Pixel (60 KB, 20 KB): স্বাক্ষর রিসাইজ | SizeRight',
       description:
-        'ফ্রি অনলাইন signature resizer: কাগজে করা স্বাক্ষরের ছবিকে ঠিক 300×80 পিক্সেল ও 60 KB-এর নিচে JPG করুন, কাগজ সাদা করার সুবিধাসহ। টেলিটক ও সরকারি চাকরির আবেদনের জন্য, ছবি আপলোড ছাড়াই।',
-      h1: 'স্বাক্ষর রিসাইজ: 300×80 পিক্সেল, সর্বোচ্চ 60 KB',
-      lead: 'কাগজে করা স্বাক্ষরের ছবি তুলে ঠিক 300 × 80 পিক্সেল ও 60 KB-এর নিচে আনুন।',
+        'স্বাক্ষরের ছবি ঠিক 300×80 পিক্সেলে resize করুন, 60 KB বা 20 KB-এর নিচে JPG। কাগজ নিজে থেকেই সাদা হয়। টেলিটক, বিসিএস ও ভর্তি আবেদনের জন্য ফ্রি; ছবি কোথাও আপলোড হয় না।',
+      h1: 'স্বাক্ষর রিসাইজ: 300×80 পিক্সেল',
+      lead: 'কাগজে করা স্বাক্ষরের ছবি দিন, আর ঠিক 300 × 80 পিক্সেলের JPG ডাউনলোড করুন, 60 KB বা 20 KB-এর নিচে।',
       sections: [
-        { h2: 'পরিষ্কার স্বাক্ষরের জন্য', html: signatureTips.bn },
+        {
+          h2: 'স্বাক্ষর 300×80 পিক্সেল করার নিয়ম',
+          html: `<ol>
+<li>সাদা কাগজে কালো কালির কলমে স্বাক্ষর করে ভালো আলোতে, ছায়া ছাড়া, সোজা ওপর থেকে ছবি তুলুন।</li>
+<li>ওপরে আপনার ফর্মের KB সীমা বেছে নিয়ে ছবিটি দিন।</li>
+<li>জুম করে টেনে এমনভাবে বসান, যাতে স্বাক্ষর ফ্রেমের বেশির ভাগ জায়গা জুড়ে থাকে।</li>
+<li>“কাগজ সাদা করুন” চালু রাখুন; ধূসর বা ছায়া পড়া কাগজ সাদা হয়ে যাবে।</li>
+<li>মাপ ও KB মিলিয়ে দেখে ডাউনলোড করুন।</li>
+</ol>
+${signatureFrames('স্বাক্ষর ফ্রেম জুড়ে আছে', 'স্বাক্ষর বেশি ছোট, পড়া যাবে না')}`,
+        },
+        { h2: 'কোন আবেদনে কত KB', html: signatureForms.bn },
         { h2: 'অন্য মাপ', html: sizeCards.bn },
       ],
-      faq: faq.bn,
+      faq: [
+        {
+          q: '300×80 পিক্সেল মানে কী?',
+          a: 'ছবিটি 300 পিক্সেল চওড়া ও 80 পিক্সেল উঁচু, অর্থাৎ লম্বাটে। ফর্মে 300*80, 300 x 80 বা 300-80 লেখা থাকলেও একই মাপ বোঝায়।',
+        },
+        {
+          q: 'ছবির মাপ 300×80, নাকি স্বাক্ষরের?',
+          a: 'সাধারণত 300×80 হলো স্বাক্ষরের মাপ। নিজের ছবির মাপ আলাদা; চাকরির আবেদনে বেশির ভাগ সময় 300×300 পিক্সেল। দুটি ঠিক জায়গায় আপলোড করছেন কি না দেখে নিন।',
+        },
+        {
+          q: 'ফাইল মাত্র 5–10 KB হলে কি সমস্যা?',
+          a: 'না। 60 KB বা 20 KB হলো সর্বোচ্চ সীমা। 300×80 পিক্সেলের ছবি ছোট, তাই ফাইলও ছোট হয়; এতে মান কমে না। ফর্মে আলাদা করে সর্বনিম্ন KB লেখা থাকলে সেটি মিলিয়ে নিন।',
+        },
+        {
+          q: 'আমার ফর্মে 300×120 বা অন্য মাপ চাইলে?',
+          a: 'ওপরে “নিজের মাপ” চেপে প্রস্থ, উচ্চতা ও KB সীমা লিখুন, যেমন প্রস্থ 300 ও উচ্চতা 120।',
+        },
+        {
+          q: '300×80 পিক্সেল কত সেন্টিমিটার?',
+          a: 'অনলাইন ফর্মে শুধু পিক্সেল দেখা হয়, সেন্টিমিটার নয়। 300 DPI-তে প্রিন্ট করলে এটি প্রায় 2.54 × 0.68 সেমি হয়।',
+        },
+        {
+          q: 'PNG বা অন্য ফরম্যাটের ছবি দিলে হবে?',
+          a: 'হ্যাঁ। JPG, PNG ও WEBP ছবি দেওয়া যায়; 60 KB ও 20 KB ট্যাবে ফাইল সব সময় JPG হয়, যা বেশির ভাগ ফর্ম চায়। PNG লাগলে “নিজের মাপ” ব্যবহার করুন।',
+        },
+        faq.bn[0],
+        faq.bn[2],
+      ],
     },
     en: {
-      title: 'Signature Resize 300×80 Online Free, 60 KB JPG | SizeRight',
+      title: 'Resize Image to 300×80 Pixels: Signature Resizer, 60 KB or 20 KB | SizeRight',
       description:
-        'Resize a photo of your signature to exactly 300×80 pixels and under 60 KB JPG, with the paper cleaned to white, for Teletalk and other online forms. Free, nothing is uploaded.',
-      h1: 'Signature resizer: 300×80 pixels, max 60 KB',
-      lead: 'Photograph your signature on paper and bring it to exactly 300 × 80 pixels and under 60 KB.',
+        'Resize a signature image to exactly 300×80 pixels, as a JPG under 60 KB or 20 KB. The paper is cleaned to white for you. Free, works on a phone, and nothing is uploaded.',
+      h1: 'Resize a signature image to 300×80 pixels',
+      lead: 'Choose a photo of your signature and download a JPG of exactly 300 × 80 pixels, under 60 KB or 20 KB.',
       sections: [
-        { h2: 'For a clean signature', html: signatureTips.en },
+        {
+          h2: 'How to resize a signature to 300×80',
+          html: `<ol>
+<li>Sign on white paper with a black pen, and photograph it from straight above in good light, without a shadow.</li>
+<li>Pick the KB limit your form gives, then choose the photo.</li>
+<li>Zoom and drag until the signature fills most of the frame.</li>
+<li>Keep “Clean paper” on, so grey or shadowed paper turns white.</li>
+<li>Check the size and KB shown, then download.</li>
+</ol>
+${signatureFrames('The signature fills the frame', 'Too small to read')}`,
+        },
+        { h2: 'Which form allows how many KB', html: signatureForms.en },
         { h2: 'Other sizes', html: sizeCards.en },
       ],
-      faq: faq.en,
+      faq: [
+        {
+          q: 'What does 300×80 pixels mean?',
+          a: 'The image is 300 pixels wide and 80 pixels high, so it is a long, thin strip. Forms also write it as 300*80, 300 x 80 or 300-80.',
+        },
+        {
+          q: 'Is 300×80 the size for the photo or the signature?',
+          a: 'It is normally the signature. Your own photo has a different size, most often 300×300 pixels in job applications. Check that each file goes in the right box.',
+        },
+        {
+          q: 'My file is only 5–10 KB. Is that a problem?',
+          a: 'No. 60 KB or 20 KB is the most a file may be. An image of 300×80 pixels is small, so its file is small too, without losing quality. If your form also gives a minimum KB, check against that.',
+        },
+        {
+          q: 'What if my form asks for 300×120 or another size?',
+          a: 'Open “Custom size” above and type the width, height and KB limit, for example width 300 and height 120.',
+        },
+        {
+          q: 'How big is 300×80 pixels in centimetres?',
+          a: 'Online forms only check the pixels, not centimetres. Printed at 300 DPI it is about 2.54 × 0.68 cm.',
+        },
+        {
+          q: 'Can I use a PNG or another format?',
+          a: 'Yes. You can choose a JPG, PNG or WEBP image. The 60 KB and 20 KB tabs always make a JPG, which is what most forms want. If you need a PNG, use “Custom size”.',
+        },
+        faq.en[0],
+        faq.en[2],
+      ],
     },
   },
   {
@@ -1172,6 +1288,7 @@ export const pages = [
     },
   },
   kbPage(20, [
+    { slug: 'signature-300x80', bn: 'স্বাক্ষর রিসাইজ 300 × 80 পিক্সেল (20 KB ট্যাব)', en: 'Signature resizer, 300 × 80 pixels (20 KB tab)' },
     { slug: 'buet-admission-photo-signature', bn: 'বুয়েট ভর্তি আবেদনের স্বাক্ষর (300 × 80 পিক্সেল, সর্বোচ্চ 20 KB)', en: 'BUET admission signature (300 × 80 pixels, max 20 KB)' },
   ]),
   kbPage(50, [
